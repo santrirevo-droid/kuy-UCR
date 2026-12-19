@@ -7,6 +7,7 @@ Target: semua item di halaman ini selesai **H-14** sebelum keberangkatan. Usahak
 - [ ] SK penerima beasiswa PKUMI–LPDP
 - [ ] Kontrak/perjanjian beasiswa LPDP; baca ulang klausul kewajiban lapor dan pasca-studi
 - [ ] Kartu identitas peserta LPDP (jika ada)
+- [ ] Letter of Guarantee (LoG) dari LPDP (pengajuannya diurus PKUMI)
 - [ ] Konfirmasi jadwal *check-in* dan orientasi dari koordinator program
 
 ## Paspor & visa (J-1 Exchange Visitor)
@@ -19,14 +20,14 @@ Short course akademik seperti ini lazimnya memakai **visa J-1 (Exchange Visitor)
 4. [ ] Isi **Form DS-160** online dan simpan halaman konfirmasi ber-barcode
 5. [ ] Bayar biaya permohonan visa (MRV fee)
 6. [ ] Jadwalkan **wawancara visa** di Kedutaan Besar AS Jakarta atau Konsulat Surabaya, secepat mungkin
-7. [ ] Siapkan dokumen wawancara: DS-2019, konfirmasi DS-160, paspor, pas foto, bukti sponsor LPDP, LoA UCR, SK beasiswa
+7. [ ] Siapkan dokumen wawancara: DS-2019, konfirmasi DS-160, bukti bayar SEVIS, paspor, pas foto, LoG LPDP, LoA UCR, SK beasiswa
 8. [ ] Setelah visa terbit, cek nama, nomor paspor, masa berlaku, dan jenis visa (J-1)
 
 > 💡 Ajukan visa paling lambat **8–12 minggu** sebelum berangkat. Antrean wawancara bisa panjang di musim ramai, jadi rombongan sebaiknya mengatur jadwal wawancara berdekatan.
 
 ## Tiket pesawat
 
-- [ ] Koordinasi dengan LPDP/koordinator rombongan soal pemesanan tiket
+- [ ] Ajukan tiket lewat **agen perjalanan yang ditunjuk LPDP**; keberangkatan umumnya harus dari Jakarta
 - [ ] Rute umum: **CGK → transit → LAX atau ONT**
 - [ ] Simpan e-ticket di HP dan cetak satu salinan
 - [ ] Cek jatah bagasi di tiket Anda (rincian di bagian *Aturan bagasi & kabin*)

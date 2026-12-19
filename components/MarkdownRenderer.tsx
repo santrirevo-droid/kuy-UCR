@@ -4,6 +4,7 @@ import { Children, cloneElement, isValidElement, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Icon, { type IconName } from "@/components/Icon";
+import ProcessTimeline from "@/components/ProcessTimeline";
 import type {
   AnchorHTMLAttributes,
   HTMLAttributes,
@@ -194,6 +195,14 @@ export default function MarkdownRenderer({
                 </div>
               </aside>
             );
+          },
+          // Blok kode berbahasa "timeline" dirender sebagai timeline proses.
+          pre: ({ children, ...props }: HTMLAttributes<HTMLPreElement>) => {
+            const child = Children.toArray(children)[0];
+            if (isValidElement<{ className?: string; children?: ReactNode }>(child) && child.props.className?.includes("language-timeline")) {
+              return <ProcessTimeline source={plainText(child.props.children)} />;
+            }
+            return <pre {...props}>{children}</pre>;
           },
           a: ({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
             <a
