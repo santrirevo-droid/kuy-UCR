@@ -8,6 +8,7 @@ import { getArchiveProgress, countChecklistItems } from "@/lib/progress";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import UserBadge from "@/components/UserBadge";
 
@@ -46,6 +47,7 @@ export default async function ArchiveNotePage({ params }: { params: { slug: stri
             <div className="hidden sm:block">
               <UserBadge />
             </div>
+            <SiteSearch />
             <ThemeToggle />
           </div>
         </div>

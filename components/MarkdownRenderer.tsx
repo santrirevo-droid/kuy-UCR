@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Icon, { type IconName } from "@/components/Icon";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import { headingSlug } from "@/lib/slug";
 import type {
   AnchorHTMLAttributes,
   HTMLAttributes,
@@ -165,6 +166,17 @@ export default function MarkdownRenderer({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          // Judul bagian diberi id supaya hasil pencarian bisa melompat ke sana.
+          h2: ({ children, ...props }: HTMLAttributes<HTMLHeadingElement>) => (
+            <h2 id={headingSlug(plainText(children))} className="scroll-mt-24" {...props}>
+              {children}
+            </h2>
+          ),
+          h3: ({ children, ...props }: HTMLAttributes<HTMLHeadingElement>) => (
+            <h3 id={headingSlug(plainText(children))} className="scroll-mt-24" {...props}>
+              {children}
+            </h3>
+          ),
           // Tabel tanpa judul kolom (ditulis "| | |" di markdown) tidak perlu
           // strip header kosong — thead-nya disembunyikan lewat :has().
           table: (props: TableHTMLAttributes<HTMLTableElement>) => (

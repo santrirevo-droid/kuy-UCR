@@ -4,6 +4,7 @@ import { stageNumber } from "@/lib/stages";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import UserBadge from "@/components/UserBadge";
 
 export const metadata = {
@@ -31,6 +32,7 @@ export default function ArchiveHome() {
           </Link>
           <div className="flex items-center gap-2">
             <UserBadge />
+            <SiteSearch />
             <ThemeToggle />
           </div>
         </div>

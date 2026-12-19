@@ -4,6 +4,7 @@ import { ARCHIVE_BASE, archiveInfo } from "@/lib/archive";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import UserBadge from "@/components/UserBadge";
 import RouteMap from "@/components/RouteMap";
 import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
@@ -77,6 +78,7 @@ export default async function Home() {
             </nav>
             <div className="flex items-center gap-2">
               <UserBadge />
+              <SiteSearch variant="hero" />
               <ThemeToggle />
             </div>
           </div>

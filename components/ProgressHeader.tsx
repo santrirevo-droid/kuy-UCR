@@ -6,6 +6,7 @@ import { stageNumber, type Stage } from "@/lib/stages";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 
 export default function ProgressHeader({
   current,
@@ -51,6 +52,7 @@ export default function ProgressHeader({
               className={`h-3.5 w-3.5 text-ink-subtle transition-transform ${open ? "rotate-180" : ""}`}
             />
           </button>
+          <SiteSearch />
           <ThemeToggle />
         </div>
       </div>

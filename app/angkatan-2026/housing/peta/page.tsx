@@ -4,6 +4,7 @@ import HousingMap from "@/components/HousingMap";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 
 export const metadata = {
   title: "Peta Housing",
@@ -30,6 +31,7 @@ export default function HousingMapPage() {
             >
               Unduh KML
             </a>
+            <SiteSearch />
             <ThemeToggle />
           </div>
         </div>

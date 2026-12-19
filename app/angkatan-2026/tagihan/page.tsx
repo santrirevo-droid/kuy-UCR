@@ -5,6 +5,7 @@ import BillingBoard from "@/components/BillingBoard";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import UserBadge from "@/components/UserBadge";
 
 export const dynamic = "force-dynamic";
@@ -50,6 +51,7 @@ export default async function BillingPage() {
             <div className="hidden sm:block">
               <UserBadge />
             </div>
+            <SiteSearch />
             <ThemeToggle />
           </div>
         </div>

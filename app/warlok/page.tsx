@@ -3,6 +3,7 @@ import { getWarlokGuide, guideStats, warlokGuides, WARLOK_SNAPSHOT } from "@/lib
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import UserBadge from "@/components/UserBadge";
 
 export const metadata = {
@@ -27,6 +28,7 @@ export default function WarlokHome() {
           </Link>
           <div className="flex items-center gap-2">
             <UserBadge />
+            <SiteSearch />
             <ThemeToggle />
           </div>
         </div>

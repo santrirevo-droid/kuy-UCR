@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/session";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import SiteSearch from "@/components/SiteSearch";
 import ChangePasswordForm from "@/components/ChangePasswordForm";
 
 export const metadata = { title: "Akun Saya" };
@@ -31,6 +32,7 @@ export default async function AkunPage() {
               <span className="font-display tracking-tight">Kuy, UCR!</span>
             </Link>
           )}
+          <SiteSearch />
           <ThemeToggle />
         </div>
       </header>

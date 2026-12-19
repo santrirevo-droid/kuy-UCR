@@ -229,6 +229,7 @@ export default function WarlokGuideView({ guide }: { guide: WarlokGuide }) {
               <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
               <input
                 ref={inputRef}
+                data-local-search
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
