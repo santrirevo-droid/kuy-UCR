@@ -8,14 +8,18 @@ import Icon from "@/components/Icon";
   lencana status di pojok, judul, lalu jadwal. Antar-tahap dihubungkan panah,
   dan di ujung baris ada garis lengkung yang membawa alur ke baris berikutnya.
 
-  - md ke atas: 5 tahap per baris.
+  - md ke atas: 4 atau 5 tahap per baris, tergantung jumlah tahap.
   - HP: daftar menurun, ikon di kiri dan teks di kanan.
 
   Kalau peserta masuk, lencana dan panah mengikuti progres checklist-nya, dan
   tahap aktif diberi penanda "Anda di sini". Tanpa login, petanya netral.
 */
 
-const PER_ROW = 5;
+// 8 tahap → 4 + 4; lebih dari itu → 5 per baris.
+function perRow(n: number) {
+  return n <= 8 ? 4 : 5;
+}
+const GRID: Record<number, string> = { 4: "grid-cols-4", 5: "grid-cols-5" };
 
 type NodeState = "selesai" | "sekarang" | "lewat" | "depan" | "netral";
 
@@ -129,13 +133,16 @@ function Chevron({ active, down = false }: { active: boolean; down?: boolean }) 
 }
 
 /* Garis lengkung dari ujung kanan satu baris ke awal baris berikutnya. */
-function RowReturn({ active }: { active: boolean }) {
+function RowReturn({ active, cols }: { active: boolean; cols: number }) {
+  // Titik tengah kolom pertama & terakhir, dalam unit viewBox 0–1000.
+  const first = 1000 / cols / 2;
+  const last = 1000 - first;
   const color = active ? "rgb(var(--c-brand))" : "rgb(var(--c-line-strong))";
   return (
     <div className="relative h-10" aria-hidden="true">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 40" preserveAspectRatio="none">
         <path
-          d="M 900 0 V 8 Q 900 20 880 20 H 120 Q 100 20 100 32 V 40"
+          d={`M ${last} 0 V 8 Q ${last} 20 ${last - 20} 20 H ${first + 20} Q ${first} 20 ${first} 32 V 40`}
           fill="none"
           stroke={color}
           strokeWidth={2}
@@ -143,7 +150,7 @@ function RowReturn({ active }: { active: boolean }) {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <svg viewBox="0 0 16 16" className="absolute -bottom-2 left-[10%] h-4 w-4 -translate-x-1/2" fill="none">
+      <svg viewBox="0 0 16 16" className="absolute -bottom-2 h-4 w-4 -translate-x-1/2" style={{ left: `${first / 10}%` }} fill="none">
         <path d="M3 6l5 5 5-5" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
@@ -151,19 +158,20 @@ function RowReturn({ active }: { active: boolean }) {
 }
 
 export default function RouteMap({ stages, progress }: { stages: Stage[]; progress: RouteProgress | null }) {
+  const cols = perRow(stages.length);
   const rows: Stage[][] = [];
-  for (let i = 0; i < stages.length; i += PER_ROW) rows.push(stages.slice(i, i + PER_ROW));
+  for (let i = 0; i < stages.length; i += cols) rows.push(stages.slice(i, i + cols));
   const finished = progress?.currentIndex === -1;
 
   return (
     <div className="rounded-2xl border border-line bg-surface shadow-card">
-      {/* ——— md ke atas: grid 5 kolom dengan alur balik ——— */}
+      {/* ——— md ke atas: grid dengan alur balik antarbaris ——— */}
       <div className="hidden px-4 py-8 md:block lg:px-6">
         {rows.map((row, r) => {
-          const offset = r * PER_ROW;
+          const offset = r * cols;
           return (
             <div key={r}>
-              <ol className="grid grid-cols-5">
+              <ol className={`grid ${GRID[cols]}`}>
                 {row.map((s, k) => {
                   const i = offset + k;
                   const info = progress?.stages[i];
@@ -197,7 +205,7 @@ export default function RouteMap({ stages, progress }: { stages: Stage[]; progre
                   );
                 })}
               </ol>
-              {r < rows.length - 1 && <RowReturn active={isPassed(offset + row.length - 1, progress)} />}
+              {r < rows.length - 1 && <RowReturn cols={cols} active={isPassed(offset + row.length - 1, progress)} />}
             </div>
           );
         })}

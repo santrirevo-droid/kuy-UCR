@@ -16,7 +16,7 @@ export default function HousingMapPage() {
       <header className="border-b border-line bg-canvas/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <Link
-            href="/housing"
+            href="/angkatan-2026/housing"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-muted transition hover:text-ink"
           >
             <Icon name="arrow-left" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
@@ -25,7 +25,7 @@ export default function HousingMapPage() {
           </Link>
           <div className="flex items-center gap-2">
             <a
-              href="/housing/kml"
+              href="/angkatan-2026/housing/kml"
               className="hidden items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-brand hover:text-brand sm:inline-flex"
             >
               Unduh KML

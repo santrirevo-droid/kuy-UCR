@@ -95,6 +95,8 @@ function stripPrefix(node: ReactNode, prefix: string): ReactNode {
 export type ChecklistTracker = {
   stageSlug: string;
   initialDone: number[];
+  /** Tampilkan centangan tersimpan tanpa bisa diubah (dipakai di arsip). */
+  readOnly?: boolean;
 };
 
 export default function MarkdownRenderer({
@@ -109,7 +111,7 @@ export default function MarkdownRenderer({
   const [pending, setPending] = useState<Set<number>>(() => new Set());
 
   async function toggle(index: number, next: boolean) {
-    if (!tracker) return;
+    if (!tracker || tracker.readOnly) return;
     setDone((prev) => {
       const s = new Set(prev);
       next ? s.add(index) : s.delete(index);
@@ -260,8 +262,8 @@ export default function MarkdownRenderer({
                 <input
                   type="checkbox"
                   checked={isDone}
-                  disabled={!tracker || isPending}
-                  onChange={tracker ? (e) => toggle(index, e.target.checked) : undefined}
+                  disabled={!tracker || tracker.readOnly || isPending}
+                  onChange={tracker && !tracker.readOnly ? (e) => toggle(index, e.target.checked) : undefined}
                   className="peer h-full w-full cursor-pointer appearance-none rounded border border-line-strong bg-surface transition checked:border-brand checked:bg-brand disabled:cursor-default"
                 />
                 <Icon

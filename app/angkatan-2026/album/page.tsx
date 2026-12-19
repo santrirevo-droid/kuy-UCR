@@ -63,12 +63,12 @@ export default function AlbumPage() {
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 sm:px-6 py-3">
           <Link
-            href="/"
+            href="/angkatan-2026"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-muted transition hover:text-ink"
           >
             <Icon name="arrow-left" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             <Logo size={28} />
-            <span className="font-display tracking-tight">Kuy, UCR!</span>
+            <span className="font-display tracking-tight">Arsip 2026</span>
           </Link>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">

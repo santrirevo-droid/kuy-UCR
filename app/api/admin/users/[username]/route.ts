@@ -3,6 +3,8 @@ import { isAdminRequest } from "@/lib/admin-session";
 import { deleteUser, normalizeUsername, updatePassword, generateTempPassword } from "@/lib/users";
 import { getRedis } from "@/lib/kv";
 import { stages } from "@/lib/stages";
+import { archiveStages } from "@/lib/archive";
+import { progressKeys } from "@/lib/progress";
 
 // Reset password seorang user — dipakai admin kalau ada peserta lupa password-nya
 // (atau untuk reset massal ke password default). Body opsional { password }
@@ -43,7 +45,8 @@ export async function DELETE(req: Request, { params }: { params: { username: str
     // Bersihkan progres checklist yang tersimpan di bawah username ini juga,
     // biar tidak jadi data yatim kalau nanti username yang sama dipakai lagi.
     const redis = getRedis();
-    await Promise.all(stages.map((s) => redis.del(`progress:${username}:${s.slug}`)));
+    const slugs = Array.from(new Set([...stages, ...archiveStages].map((s) => s.slug)));
+    await Promise.all(slugs.flatMap((slug) => progressKeys(username, slug)).map((k) => redis.del(k)));
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Gagal menghapus user";

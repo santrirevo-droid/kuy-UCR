@@ -47,7 +47,7 @@ export default async function OpengraphImage() {
           <div style={{ marginTop: 24, fontSize: 34, color: "#16191d", lineHeight: 1.3, maxWidth: 600 }}>
             Panduan operasional short course di UC Riverside, California
           </div>
-          <div style={{ marginTop: 24, fontSize: 26, color: "#5b6168" }}>28 Sep – 25 Des 2026</div>
+          <div style={{ marginTop: 24, fontSize: 26, color: "#5b6168" }}>Panduan dari alumni untuk angkatan berikutnya</div>
         </div>
       </div>
     ),

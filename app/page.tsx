@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { stages } from "@/lib/stages";
+import { ARCHIVE_BASE, archiveInfo } from "@/lib/archive";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -11,7 +12,7 @@ import { getRouteProgress, type RouteProgress } from "@/lib/route-progress";
 const facts = [
   { label: "Institusi", value: "UC Riverside" },
   { label: "Lokasi", value: "Riverside, California" },
-  { label: "Periode", value: "28 Sep – 25 Des 2026" },
+  { label: "Durasi umum", value: "±3 bulan" },
   { label: "Tahapan", value: `${stages.length} bagian` },
 ];
 
@@ -54,11 +55,11 @@ export default async function Home() {
             PKUMI–LPDP × University of California, Riverside
           </p>
           <h1 className="mt-4 max-w-3xl sm:mt-6 font-display text-display-sm font-semibold text-ink sm:text-display-lg">
-            Panduan operasional short course di UC Riverside.
+            Panduan short course PKUMI–LPDP di UC Riverside.
           </h1>
           <p className="mt-4 max-w-2xl sm:mt-6 text-[0.95rem] leading-relaxed text-ink-muted sm:text-lg">
-            Satu dokumen kerja untuk seluruh rombongan — dari pengurusan visa dan hari keberangkatan, kehidupan
-            sehari-hari di Riverside, sampai pelaporan akhir setibanya kembali di Indonesia.
+            Disusun dari pengalaman rombongan sebelumnya untuk angkatan berikutnya: pengurusan visa, hari
+            keberangkatan, kehidupan sehari-hari di Riverside, sampai pelaporan akhir setelah kembali ke Indonesia.
           </p>
 
           <div className="mt-6 flex flex-wrap sm:mt-9 items-center gap-3">
@@ -88,56 +89,8 @@ export default async function Home() {
           </dl>
 
           <Link
-            href="/housing"
-            className="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-brand">
-                <Icon name="home" className="h-[1.05rem] w-[1.05rem]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">Laporan Housing</span>
-                <span className="block text-xs text-ink-muted">Alamat, titik peta, dan penghuni tiap rumah di Riverside</span>
-              </span>
-            </span>
-            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-          </Link>
-
-          <Link
-            href="/tagihan"
-            className="group mt-2 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-brand">
-                <Icon name="wallet" className="h-[1.05rem] w-[1.05rem]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">Tagihan Nomor HP &amp; WiFi</span>
-                <span className="block text-xs text-ink-muted">Status pembayaran bulanan Oktober – Desember 2026</span>
-              </span>
-            </span>
-            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-          </Link>
-
-          <Link
-            href="/album"
-            className="group mt-2 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-brand">
-                <Icon name="camera" className="h-[1.05rem] w-[1.05rem]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">Album Kegiatan</span>
-                <span className="block text-xs text-ink-muted">Foto &amp; video kegiatan rombongan, urut kronologis</span>
-              </span>
-            </span>
-            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-          </Link>
-
-          <Link
             href="/dana-lpdp"
-            className="group mt-2 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
+            className="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
           >
             <span className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-brand">
@@ -145,10 +98,28 @@ export default async function Home() {
               </span>
               <span>
                 <span className="block text-sm font-semibold text-ink">Dana LPDP &amp; Pilihan Rekening</span>
-                <span className="block text-xs text-ink-muted">$2.000 × 3 bulan — Mandiri Rupiah, Mandiri Multicurrency, atau Chase</span>
+                <span className="block text-xs text-ink-muted">Hitung biaya kurs & tarik tunai: rekening Rupiah, multicurrency, atau bank AS</span>
               </span>
             </span>
             <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+          </Link>
+
+          <Link
+            href={ARCHIVE_BASE}
+            className="group mt-2 flex items-center justify-between gap-4 rounded-lg border border-dashed border-gold/50 bg-gold-soft/40 px-4 py-3.5 transition hover:border-gold hover:bg-gold-soft"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-gold/40 text-gold">
+                <Icon name="clock" className="h-[1.05rem] w-[1.05rem]" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink">Arsip {archiveInfo.label}</span>
+                <span className="block text-xs text-ink-muted">
+                  Catatan detail rombongan {archiveInfo.period}: jadwal, kepengurusan, housing, tagihan, album
+                </span>
+              </span>
+            </span>
+            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-gold" />
           </Link>
         </section>
 
@@ -158,7 +129,7 @@ export default async function Home() {
             <div>
               <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rute perjalanan</h2>
               <p className="mt-1 text-sm text-ink-muted">
-                {stages.length} pemberhentian, dari persiapan dokumen sampai kembali ke tanah air.
+                {stages.length} pemberhentian, dari persiapan berkas sampai kembali ke tanah air.
               </p>
             </div>
             {progress ? (
@@ -188,9 +159,9 @@ export default async function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8">
           <p className="max-w-2xl text-xs leading-relaxed text-ink-subtle">
-            Catatan persiapan internal rombongan PKUMI-LPDP ke UC Riverside. Bukan dokumen resmi
-            LPDP/UCR/Kemenag — selalu verifikasi informasi visa, tanggal, dan biaya ke sumber resmi sebelum
-            dijadikan pegangan.
+            Panduan disusun oleh alumni rombongan PKUMI–LPDP di UC Riverside. Bukan dokumen resmi LPDP, UCR, atau
+            Kemenag. Aturan visa, tarif, dan prosedur bisa berubah tiap tahun; selalu cek ulang ke sumber resmi
+            sebelum dijadikan pegangan.
           </p>
         </div>
       </footer>

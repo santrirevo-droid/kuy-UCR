@@ -1,8 +1,13 @@
 # Kuy, UCR! 🇺🇸📚
 
-Panduan operasional — Short Course PKUMI-LPDP di UC Riverside, California (28 Sep – 25 Des 2026).
+Panduan Short Course PKUMI-LPDP di UC Riverside, California, disusun alumni untuk angkatan berikutnya.
 
-Dibangun dengan **Next.js 14 (App Router) + Tailwind CSS**, dibaca seperti perjalanan bertahap ("Tahap 1 dari 9", dst), dan punya **panel admin** untuk mengedit konten langsung dari browser tanpa perlu sentuh kode.
+Situs ini punya dua bagian:
+
+- **Panduan umum** (`/`, `/tahap/*`): 8 tahap yang tidak terikat satu angkatan, lengkap dengan peta rute progres, checklist per akun, dan catatan pribadi. Isinya di `content/*.md` dan bisa diedit lewat panel admin.
+- **Arsip Angkatan 2026** (`/angkatan-2026`): catatan kerja rombongan 28 Sep – 25 Des 2026 yang dibekukan apa adanya, yaitu 10 catatan tahap (`content/angkatan-2026/*.md`), Laporan Housing, Tagihan HP & WiFi, dan Album Kegiatan. Terbuka untuk dibaca siapa saja. Tautan lama (`/housing`, `/tagihan`, `/album`, serta tahap Kepengurusan dan Itinerary) diarahkan otomatis ke arsip.
+
+Dibangun dengan **Next.js 14 (App Router) + Tailwind CSS**, dan punya **panel admin** untuk mengedit konten panduan langsung dari browser tanpa perlu sentuh kode.
 
 🔗 **Live site:** _(diisi setelah deploy ke Vercel)_
 
@@ -11,8 +16,9 @@ Dibangun dengan **Next.js 14 (App Router) + Tailwind CSS**, dibaca seperti perja
 ```
 app/                 halaman (landing, /tahap/[slug], /admin/*, API routes)
 components/          komponen UI (markdown renderer, nav, dsb.)
-content/*.md         SUMBER KONTEN — satu file markdown per tahap
-lib/                 stage manifest, fetch konten, auth
+content/*.md         SUMBER KONTEN panduan umum, satu file markdown per tahap
+content/angkatan-2026/  arsip catatan angkatan 2026 (tidak diedit lewat admin)
+lib/                 stage manifest (stages.ts), arsip (archive.ts), fetch konten, auth
 middleware.ts        proteksi route /admin
 ```
 
@@ -24,7 +30,7 @@ middleware.ts        proteksi route /admin
 
 ## Progres per-peserta (butuh database)
 
-Setiap peserta bisa **masuk (`/masuk`)** dengan akun yang dibuatkan admin, lalu mencentang checklist di tiap tahap — centangannya tersimpan per akun. Admin bisa melihat rekap semua peserta di **`/admin`** (Progres Peserta).
+Setiap peserta bisa **masuk (`/masuk`)** dengan akun yang dibuatkan admin, lalu mencentang checklist di tiap tahap; centangannya tersimpan per akun. Checklist panduan umum memakai kunci `progress:panduan:*`; centangan angkatan 2026 tetap di kunci lama `progress:*` dan tampil baca-saja di halaman arsip. Admin bisa melihat rekap semua peserta di **`/admin`** (Progres Peserta).
 
 Fitur ini butuh database **Redis** (Vercel Storage). Sambungkan sekali via dashboard:
 

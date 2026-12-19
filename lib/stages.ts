@@ -11,39 +11,32 @@ export type Stage = {
   icon: IconName;
 };
 
-// Urutan "tahapan" perjalanan — dari persiapan sampai pulang.
-// Menambah/menghapus tahap perlu redeploy (ini bagian dari kode app, bukan konten).
+// Urutan tahap panduan umum, dari persiapan sampai pulang. Isinya tidak
+// terikat satu angkatan; catatan detail angkatan tertentu ada di arsip
+// (lib/archive.ts). Menambah/menghapus tahap perlu redeploy.
 export const stages: Stage[] = [
   {
     slug: "ringkasan",
     title: "Ringkasan Program",
     shortTitle: "Ringkasan",
-    subtitle: "Gambaran umum program & progress tracker",
-    when: "Sepanjang program",
+    subtitle: "Gambaran program, alur besar, dan cara memakai panduan",
+    when: "Mulai di sini",
     icon: "compass",
-  },
-  {
-    slug: "struktur-kepengurusan",
-    title: "Struktur Kepengurusan & Job Description",
-    shortTitle: "Kepengurusan",
-    subtitle: "Bagan organisasi, personalia, dan tugas pokok tiap bidang",
-    when: "Sepanjang program",
-    icon: "users",
   },
   {
     slug: "checklist-dokumen",
     title: "Checklist Dokumen",
     shortTitle: "Dokumen",
-    subtitle: "Semua dokumen yang wajib dibawa & disiapkan",
-    when: "Ags – Sep 2026",
+    subtitle: "Semua berkas yang wajib dibawa & disiapkan",
+    when: "±3 bulan sebelum berangkat",
     icon: "clipboard-check",
   },
   {
     slug: "pra-keberangkatan",
     title: "Persiapan Sebelum Berangkat",
     shortTitle: "Pra-keberangkatan",
-    subtitle: "Visa, tiket, asuransi, vaksin, packing list",
-    when: "Ags – Sep 2026",
+    subtitle: "Visa, tiket, asuransi, kesehatan, bagasi, packing",
+    when: "Selesai paling lambat H-14",
     icon: "suitcase",
   },
   {
@@ -51,31 +44,23 @@ export const stages: Stage[] = [
     title: "Hari Keberangkatan & Perjalanan",
     shortTitle: "Keberangkatan",
     subtitle: "Jakarta → transit → tiba di California",
-    when: "26 – 27 Sep 2026",
+    when: "H-1 s.d. minggu pertama",
     icon: "plane",
   },
   {
     slug: "akomodasi-riverside",
     title: "Akomodasi & Kehidupan di Riverside",
     shortTitle: "Akomodasi",
-    subtitle: "Tempat tinggal, transportasi, makanan halal",
-    when: "28 Sep – 25 Des 2026",
+    subtitle: "Tempat tinggal, transportasi, halal, ritme tiga bulan",
+    when: "Selama program",
     icon: "building",
-  },
-  {
-    slug: "itinerary-mingguan",
-    title: "Itinerary Mingguan",
-    shortTitle: "Itinerary",
-    subtitle: "13 minggu — akademik + eksplorasi akhir pekan",
-    when: "13 minggu, 28 Sep – 25 Des",
-    icon: "calendar",
   },
   {
     slug: "budget-keuangan",
     title: "Budget & Keuangan",
     shortTitle: "Budget",
-    subtitle: "Estimasi biaya hidup, wisata, dan dana LPDP",
-    when: "Sep – Des 2026",
+    subtitle: "Gambaran biaya hidup, jalan-jalan, dan dana LPDP",
+    when: "Sebelum & selama program",
     icon: "wallet",
   },
   {
@@ -83,15 +68,15 @@ export const stages: Stage[] = [
     title: "Kepulangan & Pelaporan",
     shortTitle: "Kepulangan",
     subtitle: "Checkout, packing, laporan akhir LPDP",
-    when: "20 – 25 Des 2026",
+    when: "2 minggu terakhir & setelah pulang",
     icon: "flag",
   },
   {
     slug: "kontak-darurat",
     title: "Kontak Darurat",
     shortTitle: "Kontak Darurat",
-    subtitle: "KJRI, kampus, asuransi, keluarga",
-    when: "Siaga sepanjang program",
+    subtitle: "Darurat AS, KJRI, kampus, asuransi, keluarga",
+    when: "Simpan sejak awal",
     icon: "lifebuoy",
   },
 ];

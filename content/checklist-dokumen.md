@@ -1,91 +1,70 @@
-Cetak halaman ini atau centang langsung di sini. Simpan **scan digital** semua dokumen di cloud (Google Drive/email ke diri sendiri) sebagai cadangan, terpisah dari fisiknya.
+Centang langsung di sini atau cetak halaman ini. Simpan **scan digital** semua dokumen di cloud (Google Drive, atau email ke diri sendiri) sebagai cadangan, terpisah dari dokumen fisiknya.
 
 ## Dibawa di tas kabin (jangan taruh di bagasi!)
 
-> ⚠️ Selain dokumen, **power bank & baterai lithium cadangan juga wajib di tas kabin** — dilarang masuk bagasi check-in. Laptop, HP, dan kamera pun sebaiknya dibawa ke kabin.
+> ⚠️ Selain dokumen, **power bank dan baterai lithium cadangan wajib di tas kabin** karena dilarang masuk bagasi check-in. Laptop, HP, dan kamera juga sebaiknya dibawa ke kabin.
 
-- [ ] Paspor asli (berlaku ≥6 bulan setelah kepulangan)
+- [ ] Paspor asli (berlaku minimal 6 bulan setelah tanggal pulang)
 - [ ] Visa J-1 (tertempel di paspor)
 - [ ] Form **DS-2019** asli
 - [ ] Bukti bayar **SEVIS I-901**
-- [ ] Surat penerimaan (LoA) UCR — cetak
-- [ ] SK Beasiswa PKUMI-LPDP — cetak
-- [ ] Kontrak/perjanjian beasiswa LPDP — cetak
-- [ ] Tiket pesawat PP (cetak + digital)
+- [ ] Surat penerimaan (LoA) UCR, versi cetak
+- [ ] SK beasiswa PKUMI–LPDP, versi cetak
+- [ ] Kontrak/perjanjian beasiswa LPDP, versi cetak
+- [ ] Tiket pesawat pulang-pergi (cetak + digital)
 - [ ] Bukti asuransi kesehatan/perjalanan
-- [ ] Pas foto cadangan (4–6 lembar, spek visa AS: 5x5 cm, background putih)
+- [ ] Pas foto cadangan 4–6 lembar (spek visa AS: 5×5 cm, latar putih)
 - [ ] Kartu debit/kredit internasional
-- [ ] Uang tunai USD (arahan PJ Operasional: **$1.000–1.500**, lihat tahap **Budget & Keuangan**)
-- [ ] Fotokopi seluruh dokumen di atas (1 set terpisah dari aslinya)
-- [ ] Surat keterangan sehat/hasil lab (jika diminta)
+- [ ] Uang tunai USD untuk minggu-minggu awal (lihat tahap **Budget & Keuangan**)
+- [ ] Fotokopi seluruh dokumen di atas, disimpan terpisah dari aslinya
+- [ ] Surat keterangan sehat/hasil lab (jika diminta kampus)
 - [ ] Kartu vaksinasi/*immunization record*
-- [ ] Obat pribadi + resep dokter (label asli)
+- [ ] Obat pribadi + resep dokter (kemasan dan label asli)
 
 ## Dokumen digital (simpan di cloud & HP)
 
-- [ ] Scan semua dokumen di atas (PDF)
+- [ ] Scan semua dokumen di atas dalam bentuk PDF
 - [ ] E-ticket & itinerary penerbangan
-- [ ] Konfirmasi booking akomodasi
-- [ ] Polis asuransi digital + kontak hotline
-- [ ] Kontak darurat (lihat tahap **Kontak Darurat**)
-- [ ] Alamat akomodasi Riverside (untuk isian imigrasi CBP)
-- [ ] Nomor kontak koordinator program & ISSO UCR
+- [ ] Konfirmasi housing di Riverside
+- [ ] Polis asuransi digital + nomor hotline
+- [ ] Daftar kontak darurat (lihat tahap **Kontak Darurat**)
+- [ ] Alamat housing di Riverside (ditanyakan petugas imigrasi saat tiba)
+- [ ] Nomor koordinator program & ISSO UCR
 
-## Sebelum berangkat — administratif
+## Berkas pendaftaran yang biasanya diminta panitia
 
-- [ ] Paspor RI (cetak/perpanjang bila <6 bulan masa berlaku)
-- [ ] Visa J-1 terbit & terverifikasi (nama/nomor paspor sesuai)
-- [ ] DS-2019 & SEVIS fee lunas
-- [ ] Tiket pesawat PP terbit
-- [ ] Asuransi aktif (tanggal mulai ≤ tanggal keberangkatan)
-- [ ] Vaksinasi sesuai syarat UCR/California lengkap
-- [ ] Housing di Riverside terkonfirmasi
-- [ ] Rekening bank Indonesia aktif untuk terima transfer LPDP
-- [ ] SIM card/roaming AS direncanakan
-- [ ] Checklist barang bawaan & aturan bagasi (tahap **Persiapan Sebelum Berangkat**) selesai dicentang
+Sebelum keberangkatan, panitia biasanya mengumpulkan berkas tiap peserta lewat folder bersama. Daftar ini disusun dari yang diminta pada angkatan sebelumnya; kategori pastinya bisa berbeda, jadi ikuti arahan panitia angkatan Anda.
 
-## Dokumen administrasi & pendaftaran (tracker panitia)
+- [ ] CV
+- [ ] Draft proposal riset/kegiatan
+- [ ] Scan paspor
+- [ ] Sertifikat bahasa Inggris
+- [ ] Formulir biodata dari UCR
+- [ ] Bukti pembayaran SEVIS
+- [ ] Konfirmasi DS-160
+- [ ] Salinan elektronik DS-2019
+- [ ] Pas foto digital
+- [ ] Jadwal wawancara visa
+- [ ] LoA (*Letter of Acceptance*)
+- [ ] Surat rekomendasi
+- [ ] Formulir *waiver* kegiatan UCR
+- [ ] Daftar bacaan/referensi yang diminta pembimbing UCR
+- [ ] Berkas *reimbursement* (jika ada biaya yang diganti)
 
-Kategori dokumen yang dikumpulkan panitia lewat Google Drive bersama, per peserta (S2/S3). Status ✅ = sudah ada peserta yang lengkap kumpulkan; sisanya masih dikejar panitia — cek ke **Bidang Kerja Sama Internasional** kalau statusmu sendiri belum yakin.
+> 💡 Checklist ini berbeda dari checklist barang bawaan di atas. Ini soal **berkas administrasi** yang dikumpulkan sebelum berangkat. Unggah sesuai kategori dan beri nama file yang jelas (nama + jenis dokumen).
 
-- [x] CV
-- [x] Draft Proposal
-- [x] Paspor
-- [x] Sertifikat Bahasa
-- [x] UCR Bio Form
-- [ ] Bukti Pembayaran SEVIS
-- [ ] DS-160
-- [ ] Electronic Copy DS-2019
-- [ ] Foto
-- [ ] Janji Temu Reguler (jadwal wawancara visa)
-- [ ] LOA (Letter of Acceptance)
-- [ ] Log (catatan/log korespondensi)
-- [ ] References and Readings
-- [ ] Reimbursement
-- [ ] Rekomendasi
-- [ ] UCR General Activity Waiver
-- [ ] Verification DS-2019
+## Data rombongan
 
-> 💡 Checklist ini beda dari checklist "barang bawaan" di atas — ini soal **berkas administrasi pendaftaran** yang dikumpulkan panitia sebelum keberangkatan. Upload dokumenmu ke folder Drive sesuai kategori & nama kamu.
-
-## Info rombongan PKUMI-LPDP
-
-⬜ **TODO — lengkapi tabel ini bersama koordinator rombongan:**
-
-| Nama | No. HP/WA | Kontak darurat | Housing di Riverside |
-|---|---|---|---|
-| ⬜ (kamu) | | | |
-| ⬜ | | | |
-| ⬜ | | | |
+Buat satu tabel bersama (misalnya di Google Sheets) berisi nama, nomor WhatsApp, kontak darurat keluarga, dan alamat housing tiap peserta. Tabel ini sangat membantu koordinator saat ada keadaan darurat atau perubahan jadwal.
 
 ## Setelah tiba di AS
 
-- [ ] Lapor check-in ke ISSO UCR
-- [ ] Registrasi diri sebagai WNI di aplikasi **Safe Travel** Kemlu RI
-- [ ] Simpan alamat akomodasi final (update ke ISSO bila alamat berubah dari yang didaftarkan visa)
-- [ ] Buka rekening bank AS (opsional)
-- [ ] Aktifkan SIM/nomor lokal
+- [ ] Lapor kedatangan (*check-in*) ke ISSO UCR
+- [ ] Daftar sebagai WNI di luar negeri lewat aplikasi **Safe Travel** Kemlu RI
+- [ ] Laporkan alamat final ke ISSO bila berbeda dari yang didaftarkan
+- [ ] Aktifkan nomor HP lokal
+- [ ] Buka rekening bank AS bila memang diperlukan
 
 ## Sebelum pulang
 
-Lihat checklist lengkap di tahap **Kepulangan & Pelaporan**.
+Checklist lengkapnya ada di tahap **Kepulangan & Pelaporan**.

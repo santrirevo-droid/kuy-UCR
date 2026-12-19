@@ -1,49 +1,49 @@
-Target selesai program: **25 Desember 2026**. Perhatikan: 25 Desember adalah Hari Natal (libur federal AS) — pastikan penerbangan pulang & transportasi ke bandara sudah dikonfirmasi jauh-jauh hari karena musim liburan biasanya ramai & harga tiket naik.
+Kepulangan sering jatuh di musim ramai, misalnya libur akhir tahun. Konfirmasi penerbangan pulang dan transportasi ke bandara jauh-jauh hari, karena bandara padat dan layanan bisa terbatas di hari libur.
 
-## H-14 sebelum kepulangan
+## H-14 sebelum pulang
 
-- [ ] Konfirmasi ulang tanggal & jam penerbangan pulang
-- [ ] Informasikan tanggal checkout ke pemilik/pengelola housing sesuai kontrak (biasanya notice period 2–4 minggu)
-- [ ] Cek daftar barang yang perlu dikembalikan/dibeli untuk oleh-oleh
-- [ ] Mulai kurangi belanja bahan makanan besar, habiskan stok
+- [ ] Konfirmasi ulang tanggal dan jam penerbangan pulang
+- [ ] Beri tahu pemilik atau pengelola housing tanggal *checkout* sesuai kontrak (sering perlu pemberitahuan 2–4 minggu)
+- [ ] Susun daftar barang yang dikembalikan dan oleh-oleh yang dibeli
+- [ ] Kurangi belanja bahan makanan besar dan habiskan stok
 
 ## H-7
 
-- [ ] Lapor **check-out** ke ISSO UCR (exit checklist status J-1)
-- [ ] Tutup/nonaktifkan langganan lokal (internet rumah, SIM card jika tidak dilanjutkan)
+- [ ] Lapor *check-out* ke ISSO UCR untuk penutupan status J-1
+- [ ] Hentikan langganan lokal (internet rumah, nomor HP bila tidak dilanjutkan)
 - [ ] Kembalikan barang pinjaman kampus (buku perpustakaan, kartu akses)
-- [ ] Cetak/kumpulkan sertifikat & dokumen akademik dari program short course
+- [ ] Kumpulkan sertifikat dan dokumen akademik dari program
 - [ ] Mulai packing bertahap
 
-## H-3 hingga H-1
+## H-3 sampai H-1
 
 - [ ] Web check-in penerbangan pulang
-- [ ] Timbang bagasi (perhatikan tambahan oleh-oleh)
-- [ ] Bersih-bersih akomodasi, foto kondisi akhir kamar (dokumentasi klaim deposit)
-- [ ] Serah terima kunci ke pemilik/pengelola, minta konfirmasi tertulis
-- [ ] Pamitan dengan komunitas: teman kampus, dosen pembimbing, jamaah masjid, PPI Riverside
-- [ ] Cek deklarasi customs Indonesia untuk barang bawaan
+- [ ] Timbang bagasi, termasuk tambahan oleh-oleh
+- [ ] Bersihkan tempat tinggal dan foto kondisi akhirnya (bukti untuk pengembalian deposit)
+- [ ] Serahkan kunci dan minta konfirmasi tertulis dari pemilik
+- [ ] Pamit ke teman kampus, dosen pembimbing, jamaah masjid, dan PPI
+- [ ] Cek ketentuan bea cukai Indonesia untuk barang bawaan
 
 ## Hari kepulangan
 
-1. Berangkat ke bandara (ONT/LAX) dengan buffer waktu ekstra (libur Natal = kemungkinan padat)
-2. Check-in bagasi & imigrasi keberangkatan AS
-3. Transit sesuai rute (kebalikan dari keberangkatan)
-4. Tiba di CGK — imigrasi kedatangan, ambil bagasi, bea cukai
-5. Dijemput keluarga/kembali ke domisili asal
+1. Berangkat ke bandara (ONT/LAX) dengan waktu cadangan ekstra
+2. Check-in bagasi dan imigrasi keberangkatan AS
+3. Transit sesuai rute
+4. Tiba di CGK: imigrasi kedatangan, ambil bagasi, bea cukai
+5. Kembali ke domisili asal
 
-## Pasca-kepulangan — Kewajiban ke LPDP
+## Setelah pulang: kewajiban ke LPDP
 
-- ⬜ **Laporan akhir program** — susun sesuai format resmi LPDP
-- ⬜ Serahkan sertifikat/transkrip dari UCR ke pihak LPDP/Puslapdik sesuai tenggat
-- ⬜ Lengkapi dokumen pertanggungjawaban keuangan jika disyaratkan
-- ⬜ Isi survei/evaluasi program dari LPDP maupun UCR (jika ada)
-- ⬜ Cek kewajiban pasca-studi sesuai kontrak beasiswa
-- ⬜ Simpan salinan semua dokumen (fisik & digital/cloud backup)
+- [ ] Susun **laporan akhir program** sesuai format resmi LPDP
+- [ ] Serahkan sertifikat atau transkrip dari UCR ke LPDP/Puslapdik sesuai tenggat
+- [ ] Lengkapi pertanggungjawaban keuangan bila disyaratkan
+- [ ] Isi survei atau evaluasi program dari LPDP maupun UCR
+- [ ] Baca ulang kewajiban pasca-studi di kontrak beasiswa
+- [ ] Simpan salinan semua dokumen, fisik dan digital
 
-## Reintegrasi & follow-up
+## Reintegrasi & tindak lanjut
 
-- [ ] Bagikan hasil belajar ke komunitas/instansi asal
+- [ ] Bagikan hasil belajar ke komunitas atau instansi asal
 - [ ] Jaga jejaring yang terbentuk selama program
-- [ ] Update CV/portofolio dengan pengalaman short course ini
-- [ ] Simpan kontak untuk peluang kolaborasi/riset lanjutan di masa depan
+- [ ] Perbarui CV dan portofolio dengan pengalaman short course ini
+- [ ] Wariskan catatan Anda ke angkatan berikutnya, misalnya lewat panduan ini

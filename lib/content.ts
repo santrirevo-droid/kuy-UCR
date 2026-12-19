@@ -14,7 +14,16 @@ export const GITHUB_BRANCH = "main";
  * development lokal offline), fallback ke file lokal di /content.
  */
 export async function getStageMarkdown(slug: string): Promise<string> {
-  const url = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/content/${slug}.md`;
+  return loadMarkdown(`${slug}.md`);
+}
+
+/** Catatan arsip satu angkatan, mis. folder "angkatan-2026". */
+export async function getArchiveMarkdown(archiveId: string, slug: string): Promise<string> {
+  return loadMarkdown(`${archiveId}/${slug}.md`);
+}
+
+async function loadMarkdown(relPath: string): Promise<string> {
+  const url = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/content/${relPath}`;
 
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -28,11 +37,11 @@ export async function getStageMarkdown(slug: string): Promise<string> {
   }
 
   try {
-    const filePath = path.join(process.cwd(), "content", `${slug}.md`);
+    const filePath = path.join(process.cwd(), "content", relPath);
     const raw = await fs.readFile(filePath, "utf-8");
     const { content } = matter(raw);
     return content.trim();
   } catch {
-    return "_Konten belum tersedia untuk tahap ini._";
+    return "_Konten belum tersedia untuk bagian ini._";
   }
 }

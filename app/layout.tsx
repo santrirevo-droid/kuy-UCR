@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · Kuy, UCR!",
   },
   description:
-    "Panduan operasional short course PKUMI-LPDP di UC Riverside, California — dari persiapan keberangkatan sampai pulang lagi.",
+    "Panduan short course PKUMI-LPDP di UC Riverside, California, dari persiapan keberangkatan sampai pulang lagi. Disusun alumni untuk angkatan berikutnya.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

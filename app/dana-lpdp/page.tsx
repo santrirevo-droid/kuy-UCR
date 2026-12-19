@@ -33,7 +33,7 @@ const facts = [
   { label: "Dana diterima", value: `$${(MONTHLY * MONTHS).toLocaleString("id-ID")}` },
   { label: "Pencairan", value: "Sekali, bulan pertama" },
   { label: "Jatah bulanan", value: `$${MONTHLY.toLocaleString("id-ID")} × ${MONTHS} bulan` },
-  { label: "Periode", value: "Okt – Des 2026" },
+  { label: "Data per", value: "Angkatan 2026" },
 ];
 
 type Bank = {
@@ -426,9 +426,16 @@ export default function LpdpFundsPage() {
             Penerimaan Dana LPDP &amp; Pilihan Rekening
           </h1>
           <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-ink-muted sm:text-lg">
-            Setiap peserta menerima ${MONTHLY.toLocaleString("id-ID")} per bulan selama {MONTHS} bulan. Halaman ini
-            membandingkan tiga tempat menampung dana itu: Mandiri Rupiah, Mandiri Multicurrency, dan Chase, beserta
-            kelebihan dan kekurangannya.
+            Pada angkatan 2026, setiap peserta menerima ${MONTHLY.toLocaleString("id-ID")} per bulan selama {MONTHS}{" "}
+            bulan. Halaman ini membandingkan tiga tempat menampung dana itu: Mandiri Rupiah, Mandiri Multicurrency, dan
+            Chase, beserta kelebihan dan kekurangannya.
+          </p>
+          <p className="mt-4 flex max-w-2xl items-start gap-2.5 rounded-lg border border-gold/30 bg-gold-soft px-4 py-3 text-sm leading-relaxed text-ink">
+            <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <span>
+              Besaran dana, kurs, biaya admin, dan promo bank di halaman ini berasal dari pengalaman angkatan 2026.
+              Angkanya bisa berbeda untuk angkatan Anda; ubah asumsinya di kalkulator dan cek ulang ke bank.
+            </span>
           </p>
 
           <dl className="mt-6 grid grid-cols-2 sm:mt-9 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
@@ -594,8 +601,8 @@ export default function LpdpFundsPage() {
             <p className="border-t border-line px-4 py-3 text-xs leading-relaxed text-ink-muted sm:px-5">
               Kode referral: <span className="tnum font-semibold text-ink">P3RGHSQ6</span>. Cek dulu harga paket dan
               syarat kredit referral terbaru di situs Tello sebelum membeli.{" "}
-              <Link href="/tagihan" className="underline hover:text-brand">
-                Lihat juga paket nomor HP rombongan
+              <Link href="/angkatan-2026/tagihan" className="underline hover:text-brand">
+                Lihat juga paket nomor HP rombongan angkatan 2026
               </Link>
               .
             </p>

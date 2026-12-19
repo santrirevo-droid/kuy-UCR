@@ -36,12 +36,12 @@ export default function HousingPage() {
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 sm:px-6 py-3">
           <Link
-            href="/"
+            href="/angkatan-2026"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-muted transition hover:text-ink"
           >
             <Icon name="arrow-left" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             <Logo size={28} />
-            <span className="font-display tracking-tight">Kuy, UCR!</span>
+            <span className="font-display tracking-tight">Arsip 2026</span>
           </Link>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
@@ -90,11 +90,11 @@ export default function HousingPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
             <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Peta semua housing</h2>
             <div className="flex items-center gap-4 text-sm font-semibold">
-              <Link href="/housing/peta" className="inline-flex items-center gap-1 text-brand hover:underline">
+              <Link href="/angkatan-2026/housing/peta" className="inline-flex items-center gap-1 text-brand hover:underline">
                 Layar penuh
                 <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
               </Link>
-              <a href="/housing/kml" className="text-ink-muted hover:text-brand">
+              <a href="/angkatan-2026/housing/kml" className="text-ink-muted hover:text-brand">
                 Unduh KML
               </a>
             </div>
