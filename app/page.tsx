@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { stages, stageNumber } from "@/lib/stages";
+import { stages } from "@/lib/stages";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import UserBadge from "@/components/UserBadge";
+import RouteMap from "@/components/RouteMap";
+import { getCurrentUser } from "@/lib/session";
+import { getRouteProgress, type RouteProgress } from "@/lib/route-progress";
 
 const facts = [
   { label: "Institusi", value: "UC Riverside" },
@@ -13,6 +16,16 @@ const facts = [
 ];
 
 export default async function Home() {
+  const user = await getCurrentUser();
+  let progress: RouteProgress | null = null;
+  if (user) {
+    try {
+      progress = await getRouteProgress(user.username);
+    } catch {
+      progress = null;
+    }
+  }
+
   return (
     <div className="min-h-screen bg-canvas">
       {/* Bilah identitas — tipis, menempel di atas, garis rambut sebagai pemisah. */}
@@ -60,7 +73,7 @@ export default async function Home() {
               href="#tahapan"
               className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
             >
-              Lihat seluruh tahapan
+              Lihat rute perjalanan
             </a>
           </div>
 
@@ -139,42 +152,36 @@ export default async function Home() {
           </Link>
         </section>
 
-        {/* Indeks tahapan */}
+        {/* Peta rute tahapan */}
         <section id="tahapan" className="scroll-mt-8 py-10 sm:py-16">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Alur perjalanan</h2>
-            <span className="tnum text-xs font-medium uppercase tracking-eyebrow text-ink-subtle">
-              {stages.length} tahap
-            </span>
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rute perjalanan</h2>
+              <p className="mt-1 text-sm text-ink-muted">
+                {stages.length} pemberhentian, dari persiapan dokumen sampai kembali ke tanah air.
+              </p>
+            </div>
+            {progress ? (
+              <span className="tnum text-xs font-medium uppercase tracking-eyebrow text-ink-subtle">
+                Checklist{" "}
+                <span className="font-display text-sm normal-case tracking-normal text-ink">
+                  {progress.doneItems}/{progress.totalItems}
+                </span>
+              </span>
+            ) : (
+              <Link
+                href="/masuk"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-brand"
+              >
+                <Icon name="lock" className="h-3.5 w-3.5" />
+                Masuk untuk melihat posisi Anda di rute
+              </Link>
+            )}
           </div>
 
-          <ol className="mt-5 border-t border-line sm:mt-8">
-            {stages.map((s, i) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/tahap/${s.slug}`}
-                  className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 border-b border-line px-2 py-4 sm:py-5 transition-colors hover:bg-surface sm:gap-x-6 sm:px-4"
-                >
-                  <span className="flex items-center gap-3 sm:gap-4">
-                    <span className="tnum font-display text-base font-semibold text-ink-subtle transition-colors group-hover:text-gold">
-                      {stageNumber(i)}
-                    </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface text-ink-muted transition-colors group-hover:border-brand/40 group-hover:bg-brand-soft group-hover:text-brand">
-                      <Icon name={s.icon} className="h-[1.15rem] w-[1.15rem]" />
-                    </span>
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block truncate font-display text-[1.05rem] font-semibold text-ink">{s.title}</span>
-                    <span className="mt-0.5 block text-sm text-ink-muted">{s.subtitle}</span>
-                  </span>
-                  <Icon
-                    name="arrow-right"
-                    className="h-4 w-4 text-ink-subtle opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-brand group-hover:opacity-100"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-6 sm:mt-8">
+            <RouteMap stages={stages} progress={progress} />
+          </div>
         </section>
       </main>
 
