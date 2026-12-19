@@ -6,6 +6,7 @@ import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import UserBadge from "@/components/UserBadge";
 import RouteMap from "@/components/RouteMap";
+import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
 import { getCurrentUser } from "@/lib/session";
 import { getRouteProgress, type RouteProgress } from "@/lib/route-progress";
 
@@ -14,6 +15,27 @@ const facts = [
   { label: "Lokasi", value: "Riverside, California" },
   { label: "Durasi umum", value: "±3 bulan" },
   { label: "Tahapan", value: `${stages.length} bagian` },
+];
+
+const heroSlides: HeroSlide[] = [
+  {
+    src: "/hero/rombongan-ucr.webp",
+    alt: "Rombongan PKUMI–LPDP berfoto di depan tulisan UCR dan Bell Tower UC Riverside",
+    caption: "Rombongan angkatan 2026 di depan Bell Tower UCR",
+    position: "center 68%",
+  },
+  {
+    src: "/hero/kebersamaan.webp",
+    alt: "Rombongan PKUMI–LPDP berkumpul di ruang tengah salah satu rumah di Riverside",
+    caption: "Kumpul malam di salah satu rumah rombongan, Riverside",
+    position: "center 72%",
+  },
+];
+
+const navLinks = [
+  { href: "#tahapan", label: "Rute perjalanan" },
+  { href: "/dana-lpdp", label: "Dana LPDP" },
+  { href: ARCHIVE_BASE, label: "Arsip 2026" },
 ];
 
 export default async function Home() {
@@ -29,139 +51,162 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      {/* Bilah identitas — tipis, menempel di atas, garis rambut sebagai pemisah. */}
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 sm:px-6 py-4">
-          <span className="flex items-center gap-2.5">
-            <Logo size={34} />
-            <span className="font-display text-lg font-semibold tracking-tight text-ink">Kuy, UCR!</span>
-            <span className="hidden h-3.5 w-px bg-line-strong sm:block" />
-            <span className="hidden text-[0.68rem] font-medium uppercase tracking-eyebrow text-ink-subtle sm:block">
-              Panduan Program
-            </span>
-          </span>
-          <div className="flex items-center gap-2">
-            <UserBadge />
-            <ThemeToggle />
+      {/* ——— Banner selebar layar, header menumpang di atasnya ——— */}
+      <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-[#0b1a33] sm:min-h-[640px] lg:min-h-[78vh]">
+        <HeroSlider slides={heroSlides} />
+
+        <header className="relative z-20">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="rounded-full bg-white/95 p-0.5 shadow-card">
+                <Logo size={32} />
+              </span>
+              <span className="font-display text-lg font-semibold tracking-tight text-white">Kuy, UCR!</span>
+            </Link>
+            <nav className="hidden items-center gap-1 md:flex">
+              {navLinks.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="rounded-md px-3 py-2 text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex items-center gap-2">
+              <UserBadge />
+              <ThemeToggle />
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <main className="mx-auto max-w-4xl px-4 sm:px-6">
-        {/* Hero */}
-        <section className="animate-rise border-b border-line py-9 sm:py-20">
-          <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-eyebrow text-gold">
-            <span className="h-px w-8 bg-gold/50" />
-            PKUMI–LPDP × University of California, Riverside
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-32 pt-6 text-center sm:px-6">
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-[0.7rem] font-semibold uppercase tracking-eyebrow text-white/90 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+            PKUMI–LPDP × UC Riverside
           </p>
-          <h1 className="mt-4 max-w-3xl sm:mt-6 font-display text-display-sm font-semibold text-ink sm:text-display-lg">
-            Panduan short course PKUMI–LPDP di UC Riverside.
+          <h1 className="animate-rise mt-5 font-display text-[2.1rem] font-semibold leading-[1.1] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-display-md lg:text-display-lg">
+            Ahlan wa sahlan,
+            <br />
+            calon keluarga Riverside!
           </h1>
-          <p className="mt-4 max-w-2xl sm:mt-6 text-[0.95rem] leading-relaxed text-ink-muted sm:text-lg">
-            Disusun dari pengalaman rombongan sebelumnya untuk angkatan berikutnya: pengurusan visa, hari
-            keberangkatan, kehidupan sehari-hari di Riverside, sampai pelaporan akhir setelah kembali ke Indonesia.
+          <p className="animate-rise mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)] sm:text-lg">
+            Selamat ya, sudah terpilih ikut short course di UC Riverside! Kami rombongan yang lebih dulu berangkat
+            ingin berbagi bekal: dari serunya urus visa, deg-degan di bandara, cari makanan halal di Riverside, sampai
+            menyusun laporan setelah pulang. Pelan-pelan saja, ikuti tahap demi tahap, dan semoga perjalananmu lancar.
           </p>
 
-          <div className="mt-6 flex flex-wrap sm:mt-9 items-center gap-3">
+          <div className="animate-rise mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/tahap/${stages[0].slug}`}
-              className="group inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-brand-on shadow-subtle transition hover:bg-brand-hover"
+              className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:brightness-110"
             >
-              Mulai dari Tahap 01
+              Yuk, mulai dari sini
               <Icon name="arrow-right" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a
               href="#tahapan"
-              className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
             >
               Lihat rute perjalanan
             </a>
           </div>
+        </div>
+      </section>
 
-          {/* Strip fakta kunci — nuansa lembar data resmi. */}
-          <dl className="mt-8 grid grid-cols-2 sm:mt-12 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
+      {/* ——— Fakta & pintasan, menumpang sedikit di bawah banner ——— */}
+      <section className="relative z-10 -mt-10 px-4 sm:-mt-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line shadow-card sm:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="bg-surface px-4 py-3.5">
+              <div key={f.label} className="bg-surface px-5 py-4">
                 <dt className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">{f.label}</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-ink">{f.value}</dd>
+                <dd className="mt-1.5 text-sm font-semibold text-ink sm:text-base">{f.value}</dd>
               </div>
             ))}
           </dl>
 
-          <Link
-            href="/dana-lpdp"
-            className="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3.5 transition hover:border-brand/40 hover:bg-brand-soft"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-brand">
-                <Icon name="building" className="h-[1.05rem] w-[1.05rem]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">Dana LPDP &amp; Pilihan Rekening</span>
-                <span className="block text-xs text-ink-muted">Hitung biaya kurs & tarik tunai: rekening Rupiah, multicurrency, atau bank AS</span>
-              </span>
-            </span>
-            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-          </Link>
-
-          <Link
-            href={ARCHIVE_BASE}
-            className="group mt-2 flex items-center justify-between gap-4 rounded-lg border border-dashed border-gold/50 bg-gold-soft/40 px-4 py-3.5 transition hover:border-gold hover:bg-gold-soft"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-gold/40 text-gold">
-                <Icon name="clock" className="h-[1.05rem] w-[1.05rem]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-ink">Arsip {archiveInfo.label}</span>
-                <span className="block text-xs text-ink-muted">
-                  Catatan detail rombongan {archiveInfo.period}: jadwal, kepengurusan, housing, tagihan, album
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <Link
+              href="/dana-lpdp"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-brand/40 hover:bg-brand-soft"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-brand">
+                  <Icon name="building" className="h-[1.1rem] w-[1.1rem]" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-ink">Dana LPDP &amp; Pilihan Rekening</span>
+                  <span className="block text-xs text-ink-muted">Hitung biaya kurs & tarik tunai sebelum memilih rekening</span>
                 </span>
               </span>
-            </span>
-            <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-gold" />
-          </Link>
-        </section>
+              <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+            </Link>
+            <Link
+              href={ARCHIVE_BASE}
+              className="group flex items-center justify-between gap-4 rounded-xl border border-dashed border-gold/50 bg-gold-soft/40 px-5 py-4 transition hover:border-gold hover:bg-gold-soft"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/40 text-gold">
+                  <Icon name="clock" className="h-[1.1rem] w-[1.1rem]" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-ink">Arsip {archiveInfo.label}</span>
+                  <span className="block text-xs text-ink-muted">Intip catatan asli kami: jadwal, housing, tagihan, album</span>
+                </span>
+              </span>
+              <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-gold" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-        {/* Peta rute tahapan */}
-        <section id="tahapan" className="scroll-mt-8 py-10 sm:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-            <div>
-              <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rute perjalanan</h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                {stages.length} pemberhentian, dari persiapan berkas sampai kembali ke tanah air.
-              </p>
+      {/* ——— Rute perjalanan, pita latar selebar layar ——— */}
+      <section id="tahapan" className="mt-12 scroll-mt-4 bg-brand-soft/50 py-12 sm:mt-16 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="font-display text-2xl font-semibold text-ink sm:text-display-sm">Rute Perjalanan</h2>
+            <div className="mx-auto mt-3 h-1.5 w-28 rounded-full bg-brand" />
+            <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-[0.95rem]">
+              {stages.length} pemberhentian, dari menyiapkan berkas sampai kembali ke tanah air. Klik tiap tahap untuk
+              membaca isinya.
+            </p>
+            <div className="mt-3">
+              {progress ? (
+                <span className="tnum text-xs font-medium uppercase tracking-eyebrow text-ink-subtle">
+                  Checklist kamu{" "}
+                  <span className="font-display text-sm normal-case tracking-normal text-ink">
+                    {progress.doneItems}/{progress.totalItems}
+                  </span>
+                </span>
+              ) : (
+                <Link
+                  href="/masuk"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-brand"
+                >
+                  <Icon name="lock" className="h-3.5 w-3.5" />
+                  Masuk supaya posisimu di rute tersimpan
+                </Link>
+              )}
             </div>
-            {progress ? (
-              <span className="tnum text-xs font-medium uppercase tracking-eyebrow text-ink-subtle">
-                Checklist{" "}
-                <span className="font-display text-sm normal-case tracking-normal text-ink">
-                  {progress.doneItems}/{progress.totalItems}
-                </span>
-              </span>
-            ) : (
-              <Link
-                href="/masuk"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-brand"
-              >
-                <Icon name="lock" className="h-3.5 w-3.5" />
-                Masuk untuk melihat posisi Anda di rute
-              </Link>
-            )}
           </div>
 
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-8 sm:mt-10">
             <RouteMap stages={stages} progress={progress} />
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8">
-          <p className="max-w-2xl text-xs leading-relaxed text-ink-subtle">
-            Panduan disusun oleh alumni rombongan PKUMI–LPDP di UC Riverside. Bukan dokumen resmi LPDP, UCR, atau
-            Kemenag. Aturan visa, tarif, dan prosedur bisa berubah tiap tahun; selalu cek ulang ke sumber resmi
-            sebelum dijadikan pegangan.
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <span className="flex items-center gap-2">
+            <Logo size={26} />
+            <span className="font-display text-sm font-semibold text-ink">Kuy, UCR!</span>
+          </span>
+          <p className="max-w-2xl text-xs leading-relaxed text-ink-subtle sm:text-right">
+            Disusun dengan sepenuh hati oleh alumni rombongan PKUMI–LPDP di UC Riverside. Bukan dokumen resmi LPDP,
+            UCR, atau Kemenag; aturan visa, tarif, dan prosedur bisa berubah, jadi tetap cek ulang ke sumber resmi ya.
           </p>
         </div>
       </footer>
