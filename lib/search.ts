@@ -75,10 +75,40 @@ function chunkMarkdown(md: string, base: Omit<SearchDoc, "title" | "text" | "hre
     }
     buf = [];
   };
-  let inFence = false;
+  let fence: string | null = null; // bahasa blok kode yang sedang dibuka
+  let outerHeading = "";
   for (const line of md.split("\n")) {
-    if (line.trim().startsWith("```")) inFence = !inFence;
-    const m = !inFence && /^(#{2,3})\s+(.+)$/.exec(line);
+    const t = line.trim();
+    if (t.startsWith("```")) {
+      if (fence === null) {
+        fence = t.slice(3).trim();
+        if (fence === "tutorial") {
+          outerHeading = heading;
+          continue;
+        }
+      } else {
+        const closing = fence;
+        fence = null;
+        if (closing === "tutorial") {
+          // Setelah daftar tutorial, teks kembali milik judul bagian di luarnya.
+          flush();
+          heading = outerHeading;
+          continue;
+        }
+      }
+    }
+    // Tiap dropdown tutorial jadi satu hasil pencarian tersendiri.
+    if (fence === "tutorial") {
+      const tm = /^##\s+(.+)$/.exec(line);
+      if (tm) {
+        flush();
+        heading = tm[1].split("|")[0].replace(/[*_`]/g, "").trim();
+        continue;
+      }
+      buf.push(line);
+      continue;
+    }
+    const m = fence === null && /^(#{2,3})\s+(.+)$/.exec(line);
     if (m) {
       flush();
       heading = m[2].replace(/[*_`]/g, "").trim();

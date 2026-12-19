@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Icon, { type IconName } from "@/components/Icon";
 import ProcessTimeline from "@/components/ProcessTimeline";
+import TutorialAccordion from "@/components/TutorialAccordion";
 import { headingSlug } from "@/lib/slug";
 import type {
   AnchorHTMLAttributes,
@@ -213,6 +214,10 @@ export default function MarkdownRenderer({
             const child = Children.toArray(children)[0];
             if (isValidElement<{ className?: string; children?: ReactNode }>(child) && child.props.className?.includes("language-timeline")) {
               return <ProcessTimeline source={plainText(child.props.children)} />;
+            }
+            // Blok "tutorial" dirender sebagai daftar dropdown.
+            if (isValidElement<{ className?: string; children?: ReactNode }>(child) && child.props.className?.includes("language-tutorial")) {
+              return <TutorialAccordion source={plainText(child.props.children)} />;
             }
             return <pre {...props}>{children}</pre>;
           },
