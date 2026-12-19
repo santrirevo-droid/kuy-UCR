@@ -63,6 +63,8 @@ Program biasanya berjalan dalam tiga fase. Contoh jadwal mingguan yang benar-ben
 
 > 🕐 **Tanggal yang perlu diperhatikan bila program jatuh di musim gugur:** jam di AS mundur satu jam pada **Minggu pertama November** (akhir *Daylight Saving Time*), sehingga selisih dengan WIB berubah dari 14 menjadi 15 jam. **Thanksgiving** jatuh pada **Kamis keempat November**; kampus dan banyak layanan libur beberapa hari. **25 Desember** adalah hari libur federal; transportasi dan toko bisa terbatas.
 
+> 💡 Mau cepat nyambung dengan warga lokal? Buka **[Jadi Warlok](/warlok/amerika)**: kumpulan bahasa gaul, kebiasaan, merek, dan obrolan khas Amerika serta Riverside.
+
 ## Komunitas Indonesia di Riverside & California Selatan
 
 - **PPI Riverside / PPI AS wilayah California Selatan**: jaringan pelajar Indonesia untuk info praktis dan silaturahmi

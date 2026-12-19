@@ -148,6 +148,21 @@ const paths: Record<string, JSX.Element> = {
       <path d="M12 11v5.5M12 7.8v.2" strokeLinecap="round" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+    </>
+  ),
+  chat: (
+    <path d="M4 5h16v11H9l-5 4z" />
+  ),
   bulb: (
     <>
       <path d="M9.5 18h5M10 21h4" />

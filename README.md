@@ -7,6 +7,8 @@ Situs ini punya dua bagian:
 - **Panduan umum** (`/`, `/tahap/*`): 8 tahap yang tidak terikat satu angkatan, lengkap dengan peta rute progres, checklist per akun, dan catatan pribadi. Isinya di `content/*.md` dan bisa diedit lewat panel admin.
 - **Arsip Angkatan 2026** (`/angkatan-2026`): catatan kerja rombongan 28 Sep – 25 Des 2026 yang dibekukan apa adanya, yaitu 10 catatan tahap (`content/angkatan-2026/*.md`), Laporan Housing, Tagihan HP & WiFi, dan Album Kegiatan. Terbuka untuk dibaca siapa saja. Tautan lama (`/housing`, `/tagihan`, `/album`, serta tahap Kepengurusan dan Itinerary) diarahkan otomatis ke arsip.
 
+- **Jadi Warlok** (`/warlok`): dossier bahasa gaul, kebiasaan, dan rujukan budaya Amerika/Riverside dan Indonesia, dipindahkan dari situs bocah-ucr. Datanya di `content/warlok/data.json`; ada pencarian dan kartu acak.
+
 Dibangun dengan **Next.js 14 (App Router) + Tailwind CSS**, dan punya **panel admin** untuk mengedit konten panduan langsung dari browser tanpa perlu sentuh kode.
 
 🔗 **Live site:** _(diisi setelah deploy ke Vercel)_

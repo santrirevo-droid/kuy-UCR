@@ -34,6 +34,7 @@ const heroSlides: HeroSlide[] = [
 
 const navLinks = [
   { href: "#tahapan", label: "Rute perjalanan" },
+  { href: "/warlok", label: "Jadi Warlok" },
   { href: "/dana-lpdp", label: "Dana LPDP" },
   { href: ARCHIVE_BASE, label: "Arsip 2026" },
 ];
@@ -127,7 +128,22 @@ export default async function Home() {
             ))}
           </dl>
 
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            <Link
+              href="/warlok"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-brand/40 hover:bg-brand-soft"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-brand">
+                  <Icon name="chat" className="h-[1.1rem] w-[1.1rem]" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-ink">Jadi Warlok</span>
+                  <span className="block text-xs text-ink-muted">Bahasa gaul & kebiasaan lokal Amerika dan Riverside</span>
+                </span>
+              </span>
+              <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+            </Link>
             <Link
               href="/dana-lpdp"
               className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-brand/40 hover:bg-brand-soft"
