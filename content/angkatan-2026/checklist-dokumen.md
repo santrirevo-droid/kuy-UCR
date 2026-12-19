@@ -46,13 +46,13 @@ Cetak halaman ini atau centang langsung di sini. Simpan **scan digital** semua d
 
 ## Dokumen administrasi & pendaftaran (tracker panitia)
 
-Kategori dokumen yang dikumpulkan panitia lewat Google Drive bersama, per peserta (S2/S3). Status ✅ = sudah ada peserta yang lengkap kumpulkan; sisanya masih dikejar panitia — cek ke **Bidang Kerja Sama Internasional** kalau statusmu sendiri belum yakin.
+Kategori dokumen yang dikumpulkan panitia lewat Google Drive bersama, per peserta (S2/S3). Centang di sini mengikuti akun masing-masing; tanpa masuk, daftar ini tampil kosong. Status resmi tiap berkas dicek ke **Bidang Kerja Sama Internasional**.
 
-- [x] CV
-- [x] Draft Proposal
-- [x] Paspor
-- [x] Sertifikat Bahasa
-- [x] UCR Bio Form
+- [ ] CV
+- [ ] Draft Proposal
+- [ ] Paspor
+- [ ] Sertifikat Bahasa
+- [ ] UCR Bio Form
 - [ ] Bukti Pembayaran SEVIS
 - [ ] DS-160
 - [ ] Electronic Copy DS-2019
