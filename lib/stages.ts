@@ -6,6 +6,8 @@ export type Stage = {
   /** Judul ringkas untuk nav & header tabel yang sempit. */
   shortTitle: string;
   subtitle: string;
+  /** Kapan tahap ini berlangsung, ditampilkan di peta rute. */
+  when: string;
   icon: IconName;
 };
 
@@ -17,6 +19,7 @@ export const stages: Stage[] = [
     title: "Ringkasan Program",
     shortTitle: "Ringkasan",
     subtitle: "Gambaran umum program & progress tracker",
+    when: "Sepanjang program",
     icon: "compass",
   },
   {
@@ -24,6 +27,7 @@ export const stages: Stage[] = [
     title: "Struktur Kepengurusan & Job Description",
     shortTitle: "Kepengurusan",
     subtitle: "Bagan organisasi, personalia, dan tugas pokok tiap bidang",
+    when: "Sepanjang program",
     icon: "users",
   },
   {
@@ -31,6 +35,7 @@ export const stages: Stage[] = [
     title: "Checklist Dokumen",
     shortTitle: "Dokumen",
     subtitle: "Semua dokumen yang wajib dibawa & disiapkan",
+    when: "Ags – Sep 2026",
     icon: "clipboard-check",
   },
   {
@@ -38,6 +43,7 @@ export const stages: Stage[] = [
     title: "Persiapan Sebelum Berangkat",
     shortTitle: "Pra-keberangkatan",
     subtitle: "Visa, tiket, asuransi, vaksin, packing list",
+    when: "Ags – Sep 2026",
     icon: "suitcase",
   },
   {
@@ -45,6 +51,7 @@ export const stages: Stage[] = [
     title: "Hari Keberangkatan & Perjalanan",
     shortTitle: "Keberangkatan",
     subtitle: "Jakarta → transit → tiba di California",
+    when: "26 – 27 Sep 2026",
     icon: "plane",
   },
   {
@@ -52,6 +59,7 @@ export const stages: Stage[] = [
     title: "Akomodasi & Kehidupan di Riverside",
     shortTitle: "Akomodasi",
     subtitle: "Tempat tinggal, transportasi, makanan halal",
+    when: "28 Sep – 25 Des 2026",
     icon: "building",
   },
   {
@@ -59,6 +67,7 @@ export const stages: Stage[] = [
     title: "Itinerary Mingguan",
     shortTitle: "Itinerary",
     subtitle: "13 minggu — akademik + eksplorasi akhir pekan",
+    when: "13 minggu, 28 Sep – 25 Des",
     icon: "calendar",
   },
   {
@@ -66,6 +75,7 @@ export const stages: Stage[] = [
     title: "Budget & Keuangan",
     shortTitle: "Budget",
     subtitle: "Estimasi biaya hidup, wisata, dan dana LPDP",
+    when: "Sep – Des 2026",
     icon: "wallet",
   },
   {
@@ -73,6 +83,7 @@ export const stages: Stage[] = [
     title: "Kepulangan & Pelaporan",
     shortTitle: "Kepulangan",
     subtitle: "Checkout, packing, laporan akhir LPDP",
+    when: "20 – 25 Des 2026",
     icon: "flag",
   },
   {
@@ -80,6 +91,7 @@ export const stages: Stage[] = [
     title: "Kontak Darurat",
     shortTitle: "Kontak Darurat",
     subtitle: "KJRI, kampus, asuransi, keluarga",
+    when: "Siaga sepanjang program",
     icon: "lifebuoy",
   },
 ];
