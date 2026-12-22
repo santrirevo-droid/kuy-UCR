@@ -63,7 +63,7 @@ Bandingkan total ini dengan *living allowance* dan tunjangan lain dari LPDP. Kal
 - Manfaatkan diskon pelajar dengan kartu ID UCR
 - Catat pengeluaran mingguan supaya tidak boros di awal lalu kesulitan di akhir
 - Sisihkan dana darurat minimal setara dua minggu biaya hidup
-- Bandingkan biaya kurs dan tarik tunai antara bank Indonesia, kartu multi-currency, dan rekening AS. Halaman **Dana LPDP & Pilihan Rekening** membantu menghitungnya
+- Bandingkan biaya kurs dan tarik tunai antara bank Indonesia, kartu multi-currency, dan rekening AS. Halaman **Rekening untuk Dana LPDP** membantu menghitungnya
 
 ## Pencairan dana LPDP
 

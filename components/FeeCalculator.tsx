@@ -8,9 +8,6 @@ import {
   MONTHS,
   MONTHLY_USD,
   TOTAL_USD,
-  CHASE_PROMO_BONUS,
-  CHASE_INCOMING_WIRE_FEE,
-  CHASE_MONTHLY_FEE,
   MANDIRI_IDR_ATM_FEE,
   MULTI_ATM_FEE,
   MULTI_MONTHLY_FEE,
@@ -30,7 +27,7 @@ const fmtTime = (iso: string) =>
 
 type LiveRate = { rate: number; source: string; updatedAt: string };
 
-// Kalkulator biaya admin: tiga rekening dihitung dari asumsi yang sama,
+// Kalkulator biaya admin: Multicurrency vs Rupiah dihitung dari asumsi yang sama,
 // pengunjung bisa mengubah kurs, admin kurs, dan frekuensi tarik tunai.
 // Kurs normal default-nya otomatis dari /api/kurs. State disimpan di
 // FeeProvider supaya ringkasan (atas halaman) dan kalkulator (bawah) sinkron.
@@ -113,29 +110,22 @@ export function FeeSummary() {
   const { a, effective, costs, best, cardRate } = useFee();
   const byId = Object.fromEntries(costs.map((c) => [c.id, c])) as Record<BankCost["id"], BankCost>;
   const n = a.withdrawalsPerMonth;
-  const dec = (v: number) => v.toLocaleString("id-ID", { minimumFractionDigits: 2 });
-  const summary: { label: string; values: [string, string, string] }[] = [
-    { label: "Admin kurs", values: [`+${effective.markupPct.toLocaleString("id-ID")}%`, "Gratis", "Gratis"] },
-    { label: "Biaya bulanan", values: ["—", `$${MULTI_MONTHLY_FEE}`, `$${dec(CHASE_MONTHLY_FEE)}`] },
-    { label: "Dana masuk", values: ["—", "—", `$${CHASE_INCOMING_WIRE_FEE} sekali`] },
+  const multi = byId.multi;
+  const rupiah = byId.idr;
+  const summary: { label: string; values: [string, string] }[] = [
+    { label: "Saldo", values: ["Dollar (USD)", "Rupiah"] },
+    { label: "Admin kurs", values: ["Gratis", `+${effective.markupPct.toLocaleString("id-ID")}%`] },
+    { label: "Biaya bulanan", values: [`$${MULTI_MONTHLY_FEE}`, "—"] },
     {
       label: "Per tarik tunai",
-      values: [
-        idr(MANDIRI_IDR_ATM_FEE + US_ATM_FEE * cardRate),
-        `$${MULTI_ATM_FEE + US_ATM_FEE}`,
-        "Gratis",
-      ],
+      values: [`$${MULTI_ATM_FEE + US_ATM_FEE}`, idr(MANDIRI_IDR_ATM_FEE + US_ATM_FEE * cardRate)],
     },
-    { label: "Bonus promo", values: ["—", "—", a.chasePromo ? `+$${CHASE_PROMO_BONUS}` : "Tidak dihitung"] },
     {
       label: `Total ${MONTHS} bulan`,
-      values: [
-        `${idr(byId.idr.totalFees)} (≈ ${usd(byId.idr.totalFeesUsd)})`,
-        usd(byId.multi.totalFees),
-        usd(byId.chase.totalFees),
-      ],
+      values: [usd(multi.totalFees), `${idr(rupiah.totalFees)} (≈ ${usd(rupiah.totalFeesUsd)})`],
     },
   ];
+  const diff = multi.spendableUsd - rupiah.spendableUsd;
 
   return (
       <div className="overflow-hidden rounded-lg border border-line bg-surface">
@@ -144,8 +134,7 @@ export function FeeSummary() {
             Ringkasan · tarik tunai {n}× per bulan
           </caption>
           <colgroup>
-            <col className="w-[26%] sm:w-[22%]" />
-            <col />
+            <col className="w-[30%] sm:w-[26%]" />
             <col />
             <col />
           </colgroup>
@@ -154,9 +143,9 @@ export function FeeSummary() {
               <th className="px-3 py-2.5 sm:px-4" />
               {costs.map((c) => (
                 <th key={c.id} className="px-2 py-2.5 align-bottom break-words font-display font-semibold text-ink sm:px-4">
-                  {c.id === "multi" ? "Multi\u00ADcurrency" : c.name.replace("Mandiri ", "")}
+                  {c.id === "multi" ? "Multi\u00ADcurrency" : "Tetap Rupiah"}
                   <span className="block font-sans text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
-                    {c.id === "chase" ? "Bank AS" : "Mandiri"}
+                    {c.id === "multi" ? "Disarankan" : "Mandiri biasa"}
                   </span>
                 </th>
               ))}
@@ -194,6 +183,12 @@ export function FeeSummary() {
             </tr>
           </tbody>
         </table>
+        <p className="tnum border-t border-line px-3 py-2.5 text-xs leading-relaxed text-ink-muted sm:px-4">
+          Dengan asumsi ini, Multicurrency menyisakan sekitar{" "}
+          <strong className={diff >= 0 ? "text-success" : "text-danger"}>{usd(Math.abs(diff))}</strong>{" "}
+          {diff >= 0 ? "lebih banyak" : "lebih sedikit"} untuk dipakai di AS selama {MONTHS} bulan dibanding tetap memakai
+          Rupiah.
+        </p>
       </div>
   );
 }
@@ -333,7 +328,7 @@ export default function FeeCalculator() {
       <p className="mb-3 mt-8 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
         Rincian per rekening
       </p>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {costs.map((c) => (
           <article
             key={c.id}
@@ -373,17 +368,6 @@ export default function FeeCalculator() {
                     ))}
                   </ul>
                 </>
-              )}
-              {c.id === "chase" && (
-                <label className="-mt-2 mb-4 flex cursor-pointer items-center gap-2 text-xs text-ink-muted">
-                  <input
-                    type="checkbox"
-                    className="h-3.5 w-3.5 accent-[rgb(var(--c-brand))]"
-                    checked={a.chasePromo}
-                    onChange={(e) => setA((p) => ({ ...p, chasePromo: e.target.checked }))}
-                  />
-                  Hitung bonus promo ${CHASE_PROMO_BONUS}
-                </label>
               )}
               <p className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">Biaya per bulan</p>
               <ul className="mt-2 space-y-2">

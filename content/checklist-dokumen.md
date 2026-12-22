@@ -212,7 +212,7 @@ Peserta J-1 wajib punya asuransi selama program dengan perlindungan minimum:
 ## Kartu internasional & uang tunai USD | Peserta
 1. Aktifkan fitur transaksi luar negeri di kartu debit/kredit, dan catat nomor layanan darurat bank.
 2. Tukar uang tunai USD untuk minggu-minggu awal (angkatan sebelumnya membawa sekitar USD 1.000–1.500).
-3. Bandingkan pilihan rekening di halaman [Dana LPDP & Pilihan Rekening](/dana-lpdp).
+3. Bandingkan pilihan rekening di halaman [Rekening untuk Dana LPDP](/dana-lpdp).
 
 ## Safe Travel Kemlu | Peserta
 1. Pasang aplikasi **Safe Travel** dari Kementerian Luar Negeri RI.

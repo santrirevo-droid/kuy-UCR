@@ -124,10 +124,10 @@ function staticPages(): SearchDoc[] {
   return [
     {
       kind: "halaman",
-      title: "Dana LPDP & Pilihan Rekening",
+      title: "Rekening untuk Dana LPDP",
       context: "Halaman",
       href: "/dana-lpdp",
-      text: "Dana LPDP living allowance rekening Mandiri Rupiah Mandiri Multicurrency Chase kurs biaya admin tarik tunai ATM kalkulator transfer bank Amerika",
+      text: "Dana LPDP living allowance rekening Mandiri Multicurrency valas USD Livin kartu debit Visa pencairan fund request e-Beasiswa SWIFT Rupiah kurs biaya admin tarik tunai ATM kalkulator bank Amerika tanpa SSN Chase Wells Fargo Bank of America Zelle bonus Tello nomor HP Wise Flip Remitly Panda transfer",
     },
     {
       kind: "halaman",

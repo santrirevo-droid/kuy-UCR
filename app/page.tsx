@@ -155,8 +155,8 @@ export default async function Home() {
                   <Icon name="building" className="h-[1.1rem] w-[1.1rem]" />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-ink">Dana LPDP &amp; Pilihan Rekening</span>
-                  <span className="block text-xs text-ink-muted">Hitung biaya kurs & tarik tunai sebelum memilih rekening</span>
+                  <span className="block text-sm font-semibold text-ink">Rekening untuk Dana LPDP</span>
+                  <span className="block text-xs text-ink-muted">Kenapa Multicurrency, cara buka & ajukan pencairan</span>
                 </span>
               </span>
               <Icon name="arrow-right" className="h-4 w-4 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />

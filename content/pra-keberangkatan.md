@@ -56,7 +56,7 @@ Short course akademik seperti ini lazimnya memakai **visa J-1 (Exchange Visitor)
 - [ ] Siapkan uang tunai USD untuk kebutuhan awal (lihat bagian *Uang tunai* di bawah)
 - [ ] Pertimbangkan kartu multi-currency
 - [ ] Tanyakan jadwal pencairan *living allowance* LPDP dan pastikan rekening penerima aktif
-- [ ] Baca halaman **Dana LPDP & Pilihan Rekening** untuk membandingkan biaya tiap jenis rekening
+- [ ] Baca halaman **Rekening untuk Dana LPDP** untuk membandingkan biaya tiap jenis rekening
 
 ## Komunikasi
 

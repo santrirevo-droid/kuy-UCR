@@ -6,10 +6,6 @@ import ThemeToggle from "@/components/ThemeToggle";
 import SiteSearch from "@/components/SiteSearch";
 import UserBadge from "@/components/UserBadge";
 import {
-  CHASE_INCOMING_WIRE_FEE,
-  CHASE_MONTHLY_FEE,
-  CHASE_PROMO_BONUS,
-  CHASE_PROMO_URL,
   DEFAULT_ASSUMPTIONS,
   MANDIRI_IDR_ATM_FEE,
   MONTHLY_USD as MONTHLY,
@@ -17,12 +13,13 @@ import {
   MULTI_ATM_FEE,
   MULTI_MONTHLY_FEE,
   US_ATM_FEE,
+  US_INCOMING_WIRE_FEE,
 } from "@/lib/dana-lpdp";
 
 export const metadata = {
-  title: "Dana LPDP & Rekening",
+  title: "Rekening untuk Dana LPDP",
   description:
-    "Penerimaan living allowance LPDP $6.000 (untuk 3 bulan, cair sekali di bulan pertama), dan perbandingan Mandiri Rupiah, Mandiri Multicurrency, dan Chase.",
+    "Rekomendasi rekening untuk living allowance LPDP: tutorial membuka Mandiri Multicurrency, menghubungkan kartu debit, mengajukan pencairan ke rekening USD, perbandingan dengan Rupiah, dan bank AS tanpa SSN.",
 };
 
 const rp = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
@@ -31,10 +28,10 @@ const markup = Math.round((rate * markupPct) / 100);
 const pct = markupPct.toLocaleString("id-ID");
 
 const facts = [
-  { label: "Dana diterima", value: `$${(MONTHLY * MONTHS).toLocaleString("id-ID")}` },
-  { label: "Pencairan", value: "Sekali, bulan pertama" },
-  { label: "Jatah bulanan", value: `$${MONTHLY.toLocaleString("id-ID")} × ${MONTHS} bulan` },
-  { label: "Data per", value: "Angkatan 2026" },
+  { label: "Rekening disarankan", value: "Mandiri Multicurrency" },
+  { label: "Mata uang pencairan", value: "Dollar (USD)" },
+  { label: "Contoh dana", value: `$${MONTHLY.toLocaleString("id-ID")} × ${MONTHS} bulan` },
+  { label: "Data contoh", value: "Angkatan 2026" },
 ];
 
 type Bank = {
@@ -44,101 +41,211 @@ type Bank = {
   role: string;
   pros: string[];
   cons: string[];
+  docs?: string[];
+  url?: { href: string; label: string };
 };
 
+// Perbandingan untuk pencairan: Multicurrency (disarankan) vs tetap Rupiah.
 const banks: Bank[] = [
   {
-    id: "idr",
-    name: "Mandiri Rupiah",
-    kind: "Rekening Indonesia · IDR",
-    role: "Pilihan pencairan Rupiah: dana $6.000 dikonversi LPDP dengan kurs dolar saat pencairan.",
-    pros: [
-      "Sudah dimiliki hampir semua peserta, tidak perlu buka rekening baru",
-      "Mudah dipantau lewat Livin' dan bisa dipakai membayar keperluan di Indonesia",
-      "Kartu debit berlogo Visa/Mastercard tetap bisa dipakai belanja dan tarik tunai di AS",
-      "Dana diterima dalam Rupiah ($6.000 × kurs dolar saat pencairan), langsung bisa dipakai untuk keperluan di Indonesia",
-    ],
-    cons: [
-      "Kena konversi dua kali: USD → IDR saat dana masuk, lalu IDR → USD saat dipakai di AS",
-      `Admin kurs +1,5–2% di setiap transaksi di AS, mis. kurs normal ${rp(rate)} jadi ${rp(rate + markup)} per $1 (+${pct}%)`,
-      `Tarik tunai di ATM AS kena admin Mandiri ${rp(MANDIRI_IDR_ATM_FEE)} + admin ATM AS $${US_ATM_FEE} (ikut kena admin kurs): sekitar ${rp(MANDIRI_IDR_ATM_FEE + US_ATM_FEE * (rate + markup))} per tarikan, belum termasuk admin kurs atas uang yang ditarik`,
-      "Tidak bisa dipakai Zelle untuk patungan sewa, HP, atau WiFi",
-    ],
-  },
-  {
-    id: "usd",
+    id: "multi",
     name: "Mandiri Multicurrency",
-    kind: "Rekening Indonesia · Multi mata uang",
-    role: "Pilihan pencairan USD ke rekening Indonesia: dana diterima utuh dalam Dollar.",
+    kind: "Disarankan · saldo USD",
+    role: "Dana LPDP diterima utuh dalam Dollar dan dipakai di AS lewat kartu debit Mandiri tanpa konversi.",
     pros: [
-      "Dibuka langsung dari aplikasi Livin', tanpa perlu ke cabang",
-      "Satu tabungan untuk beberapa mata uang: saldo USD tetap dalam Dollar, tidak dikonversi ke Rupiah",
-      "Bebas admin kurs: belanja dan tarik tunai di AS langsung memotong saldo USD",
-      "Cukup satu kartu debit Mandiri untuk semua tabungan: tinggal hubungkan ke saldo USD di Livin', lalu belanja di AS langsung memotong saldo USD tanpa konversi",
-      "Sisa dana di akhir program tetap aman di Indonesia, tidak perlu dipindahkan saat pulang",
+      "Dibuka langsung dari aplikasi Livin', tanpa ke cabang dan tanpa dokumen tambahan",
+      "Saldo tetap dalam Dollar: tidak ada konversi saat dana masuk maupun saat dipakai di AS",
+      "Kartu debit Mandiri berlogo Visa yang dihubungkan ke saldo USD langsung memotong Dollar saat belanja dan tarik tunai",
+      "Sisa dana di akhir program tetap aman di rekening Indonesia, tidak perlu menutup rekening apa pun",
     ],
     cons: [
-      `Biaya bulanan saldo USD $${MULTI_MONTHLY_FEE}`,
-      `Tarik tunai di ATM AS kena admin Mandiri $${MULTI_ATM_FEE} + admin ATM AS $${US_ATM_FEE} per tarikan`,
-      `Jangan kirim USD langsung dari Mandiri ke rekening AS (SWIFT): kena biaya kirim, biaya bank perantara, dan potongan bank penerima $${CHASE_INCOMING_WIRE_FEE}. Pakai Wise atau Flip`,
-      "Tetap tidak bisa Zelle; untuk patungan tetap perlu rekening AS atau uang tunai",
+      `Biaya bulanan rekening utama (contoh angkatan 2026: $${MULTI_MONTHLY_FEE} per bulan)`,
+      `Tarik tunai di ATM AS kena admin Mandiri (contoh: $${MULTI_ATM_FEE}) + admin pemilik ATM (contoh: $${US_ATM_FEE})`,
+      "Hanya kartu debit berlogo Visa yang bisa dihubungkan; kartu GPN saja perlu diganti dulu",
+      "Tidak bisa Zelle; untuk patungan sewa, HP, atau WiFi tetap perlu rekening bank AS atau uang tunai",
     ],
   },
   {
-    id: "chase",
-    name: "Chase Bank",
-    kind: "Rekening Amerika · USD",
-    role: "Pilihan pencairan USD ke bank lokal AS: dana langsung siap dipakai di Riverside.",
+    id: "idr",
+    name: "Tetap Mandiri Rupiah",
+    kind: "Pembanding · saldo Rupiah",
+    role: "Dana dikonversi ke Rupiah saat pencairan, lalu dikonversi lagi ke Dollar setiap kali dipakai di AS.",
     pros: [
-      "Bisa Zelle: patungan sewa, tagihan HP & WiFi, dan bayar sesama peserta jadi instan",
-      "Tarik tunai di semua ATM Chase gratis, berapa kali pun",
-      "Kartu debit lokal: tanpa biaya transaksi luar negeri",
-      `Promo nasabah baru: bonus $${CHASE_PROMO_BONUS} setelah 10 transaksi dalam 60 hari (lihat bagian Promo di bawah)`,
-      "Bisa dibuka tanpa SSN, cukup paspor + DS-2019/I-20 + alamat AS",
-      "Cabang dan ATM Chase banyak di Riverside",
+      "Sudah dimiliki hampir semua peserta, tidak perlu membuka rekening baru",
+      "Bisa langsung dipakai untuk keperluan di Indonesia",
+      "Kartu debit berlogo Visa/Mastercard tetap bisa dipakai belanja dan tarik tunai di AS",
     ],
     cons: [
-      `Dana masuk (transfer internasional) dipotong $${CHASE_INCOMING_WIRE_FEE} setiap kali transfer; karena LPDP cair sekali, cukup sekali potong`,
-      `Biaya bulanan $${CHASE_MONTHLY_FEE.toLocaleString("id-ID", { minimumFractionDigits: 2 })}`,
-      "Tarik tunai di ATM selain Chase tetap kena biaya",
-      "Wajib ditutup sebelum pulang dan sisa saldo dipindahkan, padahal program cuma 3 bulan",
+      "Kena konversi dua kali: USD → IDR saat pencairan, lalu IDR → USD setiap dipakai di AS",
+      `Admin kurs sekitar 1,5–2% di setiap transaksi di AS, mis. kurs normal ${rp(rate)} jadi ${rp(rate + markup)} per $1 (+${pct}%)`,
+      `Tarik tunai di ATM AS kena admin Mandiri ${rp(MANDIRI_IDR_ATM_FEE)} + admin ATM AS $${US_ATM_FEE} yang ikut kena admin kurs`,
+      "Nilai dana bergantung pada kurs saat pencairan; kalau Rupiah melemah, daya beli di AS ikut turun",
     ],
   },
 ];
 
-type Row = { label: string; values: [string, string, string] };
+type Row = { label: string; values: [string, string] };
 
 const rows: Row[] = [
-  { label: "Mata uang saldo", values: ["Rupiah", "USD", "USD"] },
-  { label: "Konversi kurs", values: ["2 kali", "Tidak ada", "Saat dana dipindah"] },
-  { label: "Belanja di AS", values: ["Bisa, kena kurs", "Bisa, tanpa konversi", "Bisa, tanpa biaya"] },
-  { label: "Zelle / patungan", values: ["Tidak", "Tidak", "Ya"] },
-  { label: "Admin kurs", values: [`+${pct}% (rentang 1,5–2%)`, "Gratis", "Gratis"] },
-  { label: "Biaya bulanan", values: ["Admin tabungan biasa", `$${MULTI_MONTHLY_FEE}`, `$${CHASE_MONTHLY_FEE.toLocaleString("id-ID", { minimumFractionDigits: 2 })}`] },
-  { label: "Biaya dana masuk", values: ["—", "—", `$${CHASE_INCOMING_WIRE_FEE} sekali`] },
-  {
-    label: "Tarik tunai di AS",
-    values: [`${rp(MANDIRI_IDR_ATM_FEE)} + $${US_ATM_FEE} ATM`, `$${MULTI_ATM_FEE} + $${US_ATM_FEE} ATM`, "Gratis di ATM Chase"],
-  },
-  { label: "Perlu dibuka", values: ["Sudah ada", "Lewat Livin'", "Setelah tiba di AS"] },
-  { label: "Setelah pulang", values: ["Tetap dipakai", "Tetap dipakai", "Perlu ditutup"] },
+  { label: "Mata uang saldo", values: ["USD", "Rupiah"] },
+  { label: "Konversi kurs", values: ["Tidak ada", "2 kali"] },
+  { label: "Belanja di AS", values: ["Langsung potong USD", "Kena admin kurs"] },
+  { label: "Admin kurs", values: ["Gratis", `+${pct}% (rentang 1,5–2%)`] },
+  { label: "Biaya bulanan", values: [`$${MULTI_MONTHLY_FEE} (contoh)`, "Admin tabungan biasa"] },
+  { label: "Tarik tunai di AS", values: [`$${MULTI_ATM_FEE} + $${US_ATM_FEE} ATM`, `${rp(MANDIRI_IDR_ATM_FEE)} + $${US_ATM_FEE} ATM`] },
+  { label: "Perlu dibuka", values: ["Lewat Livin'", "Sudah ada"] },
+  { label: "Setelah pulang", values: ["Tetap dipakai", "Tetap dipakai"] },
 ];
 
-const payouts = [
+type Step = { title: string; body: string };
+
+const openSteps: Step[] = [
   {
-    currency: "Rupiah",
-    bank: "Mandiri Rupiah",
-    note: "$6.000 dihitung dengan kurs dolar saat pencairan, lalu masuk sebagai Rupiah. Saat dipakai di AS, kena admin kurs lagi.",
+    title: "Siapkan rekening Rupiah Mandiri & Livin'",
+    body: "Multicurrency dibuka dari aplikasi Livin' oleh nasabah yang sudah punya tabungan Rupiah Mandiri. Belum punya? Buka dulu tabungan Rupiah lewat Livin' dengan e-KTP.",
   },
   {
-    currency: "Dollar",
-    bank: "Mandiri Multicurrency",
-    note: "$6.000 masuk utuh ke saldo USD di rekening Indonesia. Dipakai di AS lewat kartu debit Mandiri tanpa konversi.",
+    title: "Buka menu tabungan baru",
+    body: "Di Livin', masuk ke menu Tabungan Baru (atau Buka Simpanan Lainnya), lalu pilih Buka Sekarang pada Tabungan Valas / Multicurrency.",
   },
   {
-    currency: "Dollar",
-    bank: "Chase (bank lokal AS)",
-    note: "$6.000 masuk langsung ke rekening AS, dipotong $15 sekali saat diterima. Rekening harus sudah dibuka sebelum pencairan.",
+    title: "Setujui syarat & ketentuan",
+    body: "Baca syarat dan rincian biaya, lalu pilih Saya Setuju. Tidak ada dokumen tambahan yang perlu diunggah.",
+  },
+  {
+    title: "Pilih USD sebagai rekening utama",
+    body: "Pilih mata uang USD. Biaya admin, setoran awal, dan saldo minimum hanya dikenakan pada rekening utama (main account), jadi jadikan USD sebagai rekening utamanya.",
+  },
+  {
+    title: "Verifikasi wajah & setoran awal",
+    body: "Ikuti verifikasi wajah (KYC), lalu isi setoran awal dengan membeli USD dari tabungan Rupiah sesuai nominal yang tertera di Livin'.",
+  },
+  {
+    title: "Simpan data rekening",
+    body: "Catat nomor rekening USD (bukan nomor rekening Rupiah) dan screenshot halaman detail rekening yang memuat nama, nomor, dan mata uang. Kode SWIFT Bank Mandiri: BMRIIDJA.",
+  },
+];
+
+const cardSteps: Step[] = [
+  {
+    title: "Pastikan kartu debitnya berlogo Visa",
+    body: "Fitur Debit Multicurrency hanya berlaku untuk kartu debit Mandiri Visa, fisik maupun virtual. Kartu yang hanya berlogo GPN perlu diganti dulu ke kartu Visa.",
+  },
+  {
+    title: "Hubungkan rekening USD ke kartu",
+    body: "Di Livin', buka detail kartu, pilih Hubungkan Rekening ke Kartu, lalu pilih rekening USD Multicurrency. Jumlah rekening per kartu terbatas (Visa Virtual maks. 2, Visa Gold maks. 4).",
+  },
+  {
+    title: "Aktifkan transaksi luar negeri dengan rekening valas",
+    body: "Pada bagian Transaksi Luar Negeri dengan Rekening Valas, geser toggle ke aktif, lalu pilih Lanjut ke Aktivasi.",
+  },
+  {
+    title: "Atur limit & coba sekali",
+    body: "Cek limit belanja dan tarik tunai luar negeri di menu Transaksi dan Limit. Setelah tiba, coba belanja kecil lalu pastikan di mutasi bahwa yang terpotong saldo USD, bukan Rupiah.",
+  },
+];
+
+const fundSteps: Step[] = [
+  {
+    title: "Pastikan jalur & mata uang pencairan",
+    body: "Tanyakan ke panitia PKUMI/LPDP: pencairan living allowance lewat jalur apa (formulir panitia atau menu Rekening di e-Beasiswa), apakah boleh dalam USD ke rekening Mandiri Multicurrency, dan kapan batas penyerahan data rekening.",
+  },
+  {
+    title: "Isi data rekening USD",
+    body: "Nama bank: Bank Mandiri. Nama pemilik persis seperti di rekening, nomor rekening USD, mata uang USD, kode SWIFT BMRIIDJA, dan cabang pembuka bila diminta. Jangan tertukar dengan nomor rekening Rupiah.",
+  },
+  {
+    title: "Unggah bukti rekening",
+    body: "Lampirkan screenshot detail rekening dari Livin' atau rekening koran yang menampilkan nama, nomor, mata uang, dan SWIFT. Di e-Beasiswa, verifikator LPDP memeriksa data dari bukti ini sebelum rekening dinyatakan valid.",
+  },
+  {
+    title: "Ajukan dana hidup (fund request)",
+    body: "Setelah rekening valid, ajukan pencairan dana hidup bulanan dan pilih rekening USD tadi. Kalau pilihan bank tidak muncul di halaman Fund Request, lengkapi dulu data rekening di menu Pencairan Beasiswa.",
+  },
+  {
+    title: "Pantau sampai dana masuk",
+    body: "Verifikasi dan transfer butuh beberapa hari kerja. Begitu masuk, cek saldo USD di Livin' dan bagi sendiri jadi jatah per bulan supaya tidak habis di awal program.",
+  },
+];
+
+// Bank AS yang umumnya bisa dibuka tanpa SSN. Promo & biaya sengaja tidak
+// ditulis angkanya karena berubah-ubah; arahkan ke situs resmi bank.
+const usBanks: Bank[] = [
+  {
+    id: "chase",
+    name: "Chase",
+    kind: "Bank AS · tanpa SSN",
+    role: "Jaringan cabang dan ATM paling banyak; menerima paspor dan dokumen visa sebagai pengganti SSN.",
+    docs: ["Paspor + visa J-1", "DS-2019 dan cetakan I-94", "Alamat tinggal di AS", "Identitas kedua (mis. kartu mahasiswa UCR)"],
+    pros: [
+      "Bisa Zelle untuk patungan sewa, HP, dan WiFi",
+      "Tarik tunai gratis di ATM Chase, yang banyak tersebar di Riverside",
+      "Sering ada bonus buka rekening untuk nasabah baru",
+    ],
+    cons: [
+      "Ada biaya bulanan kecuali memenuhi syarat pembebasan",
+      "Pembukaan tanpa SSN umumnya harus datang ke cabang",
+      "Perlu ditutup atau dikosongkan sebelum pulang bila tidak dipakai lagi",
+    ],
+    url: { href: "https://www.chase.com/personal/checking", label: "Rekening & promo Chase" },
+  },
+  {
+    id: "wellsfargo",
+    name: "Wells Fargo",
+    kind: "Bank AS · tanpa SSN",
+    role: "Bank besar dengan cabang di sekitar Riverside; tanpa SSN atau ITIN bisa memakai identitas resmi seperti paspor.",
+    docs: ["Paspor + visa J-1", "DS-2019 dan cetakan I-94", "Alamat tinggal di AS", "Setoran awal kecil (cek nominalnya)"],
+    pros: [
+      "Bisa Zelle dan punya aplikasi yang lengkap",
+      "Ada pilihan rekening sederhana dengan biaya bulanan rendah",
+      "Cabang dan ATM mudah ditemukan",
+    ],
+    cons: [
+      "Harus sudah tinggal di AS saat membuka rekening",
+      "Biaya bulanan dan syarat pembebasannya berbeda tiap jenis rekening",
+      "Tarik tunai di ATM bank lain kena biaya",
+    ],
+    url: { href: "https://www.wellsfargo.com/checking/", label: "Rekening & promo Wells Fargo" },
+  },
+  {
+    id: "bofa",
+    name: "Bank of America",
+    kind: "Bank AS · tanpa SSN",
+    role: "Punya halaman khusus pembukaan rekening untuk warga non-AS; cukup dua identitas dan alamat fisik di AS.",
+    docs: ["Identitas utama: paspor", "Identitas kedua (mis. DS-2019, kartu mahasiswa)", "Alamat fisik di AS"],
+    pros: [
+      "Tidak mensyaratkan SSN; panduan untuk non-warga AS tersedia di situs resminya",
+      "Bisa Zelle dan punya jaringan ATM luas",
+      "Ada rekening tanpa cek (mis. SafeBalance) yang cocok untuk pemakaian singkat",
+    ],
+    cons: [
+      "Biaya bulanan berlaku kecuali memenuhi syarat",
+      "Proses pembukaan bisa butuh janji temu di cabang",
+      "Tarik tunai di ATM bank lain kena biaya",
+    ],
+    url: {
+      href: "https://info.bankofamerica.com/en/international/professional-bank-account",
+      label: "Panduan non-warga AS & promo BofA",
+    },
+  },
+];
+
+const steps = [
+  {
+    title: "Sebelum berangkat",
+    body: "Buka Mandiri Multicurrency lewat Livin' dengan USD sebagai rekening utama, hubungkan kartu debit Mandiri Visa ke saldo USD, lalu serahkan data rekening USD untuk pencairan living allowance.",
+  },
+  {
+    title: "Saat dana LPDP cair",
+    body: "Dana masuk utuh dalam Dollar ke Multicurrency. Bagi sendiri jadi jatah per bulan supaya tidak habis di awal program.",
+  },
+  {
+    title: "Minggu pertama di Riverside",
+    body: "Pakai kartu debit Mandiri untuk belanja dan tarik tunai. Kalau butuh Zelle untuk patungan, buka rekening bank AS (Chase, Wells Fargo, atau Bank of America) dan isi secukupnya lewat Wise atau setor tunai, bukan lewat transfer SWIFT.",
+  },
+  {
+    title: "Sebelum pulang",
+    body: "Sisa saldo USD di Multicurrency bisa disimpan untuk keperluan berikutnya atau dijual ke Rupiah di Livin'. Kosongkan dan tutup rekening bank AS bila tidak dipakai lagi; sisanya kirim ke Indonesia lewat Remitly atau Panda Remit.",
   },
 ];
 
@@ -149,7 +256,7 @@ const idrToUsd: Bank[] = [
     id: "flip",
     name: "Flip",
     kind: "Rupiah → Dollar · Flip Globe",
-    role: "Kirim dari Mandiri Rupiah ke rekening Chase dengan alur yang familiar.",
+    role: "Kirim dari Mandiri Rupiah ke rekening bank AS dengan alur yang familiar.",
     pros: [
       "Aplikasi Indonesia: bahasa Indonesia, layanan pelanggan lokal, terdaftar di Bank Indonesia",
       "Bayar dari Mandiri Rupiah pakai transfer bank atau virtual account biasa",
@@ -167,10 +274,10 @@ const idrToUsd: Bank[] = [
     id: "wise",
     name: "Wise",
     kind: "Rupiah → Dollar",
-    role: "Biasanya paling hemat untuk mengisi rekening Chase dari Rupiah.",
+    role: "Biasanya paling hemat untuk mengisi rekening bank AS dari Rupiah.",
     pros: [
       "Memakai kurs tengah (sama dengan yang tampil di Google); biayanya terpisah dan transparan, contoh Wise: sekitar Rp62.741 untuk kirim Rp10 juta",
-      "Ke Chase biasanya dikirim sebagai transfer lokal AS (ACH), bukan wire internasional, jadi umumnya tidak kena potongan terima $15 dan bisa ikut dihitung sebagai transaksi promo",
+      "Ke bank AS biasanya dikirim sebagai transfer lokal (ACH), bukan wire internasional, jadi umumnya tidak kena potongan terima transfer",
       "Bisa menyimpan saldo USD di akun Wise dan dipakai lagi nanti",
       "Bisa dipakai dari Indonesia maupun saat sudah di AS",
     ],
@@ -188,10 +295,10 @@ const usdToIdr: Bank[] = [
     id: "remitly",
     name: "Remitly",
     kind: "Dollar → Rupiah",
-    role: "Kirim sisa dana dari Chase ke Mandiri, BCA, atau e-wallet di Indonesia.",
+    role: "Kirim sisa dana dari rekening bank AS ke Mandiri, BCA, atau e-wallet di Indonesia.",
     pros: [
       "Biaya kirim ke rekening bank Indonesia rendah, sekitar $1,99",
-      "Dua pilihan: Economy (dibayar dari rekening Chase, lebih murah) atau Express (dibayar kartu debit, uang sampai dalam hitungan menit)",
+      "Dua pilihan: Economy (dibayar dari rekening bank AS, lebih murah) atau Express (dibayar kartu debit, uang sampai dalam hitungan menit)",
       "Kurs promo untuk transfer pertama, berlaku sampai $1.000",
       "Tujuan bisa rekening bank maupun e-wallet",
     ],
@@ -237,48 +344,10 @@ const telloPoints = {
   cons: [
     "HP harus tidak terkunci operator (unlocked) dan mendukung eSIM atau jaringan T-Mobile",
     "Paket perorangan, terpisah dari paket nomor HP rombongan di halaman Tagihan",
-    "Pembayaran pakai kartu; kartu debit/kredit Indonesia kadang ditolak, jadi siapkan cadangan (mis. kartu Chase setelah tiba)",
+    "Pembayaran pakai kartu; kartu debit/kredit Indonesia kadang ditolak, jadi siapkan cadangan (mis. kartu bank AS setelah tiba)",
     "Layanan pelanggan hanya berbahasa Inggris, lewat chat atau situs",
   ],
 };
-
-const promoSteps = [
-  {
-    title: "Tulis email di halaman promo",
-    body: "Buka tautan promo, isi alamat email, lalu kirim. Kode promo dikirim ke email tersebut.",
-  },
-  {
-    title: "Tunjukkan email kode promo di cabang",
-    body: "Datang ke cabang Chase dan tunjukkan email kode promonya ke banker saat membuka Chase Secure Banking. Bawa dua identitas (paspor + DS-2019/I-20) dan siapkan waktu sekitar 1 jam, atau buat janji dulu.",
-  },
-  {
-    title: "Selesaikan 10 transaksi dalam 60 hari",
-    body: "Yang dihitung: belanja pakai kartu debit, Zelle, ACH masuk, Chase QuickDeposit, dan bayar tagihan online. Patungan sewa, HP, dan WiFi lewat Zelle juga termasuk.",
-  },
-  {
-    title: `Bonus $${CHASE_PROMO_BONUS} masuk dalam 15 hari`,
-    body: "Bonus dikirim ke rekening paling lambat 15 hari setelah 10 transaksi tercatat. Bonus dilaporkan sebagai bunga (formulir pajak 1042-S untuk non-resident).",
-  },
-];
-
-const steps = [
-  {
-    title: "Sebelum berangkat",
-    body: "Tentukan mata uang pencairan ke LPDP. Kalau memilih USD ke Mandiri, buka Tabungan Mandiri Multicurrency lewat Livin', tambahkan saldo USD, lalu hubungkan kartu debit Mandiri yang sudah kamu punya ke saldo USD tersebut. Kalau memilih USD ke Chase, siapkan dulu rekening Chase-nya (langkah berikut) sebelum data rekening diserahkan ke LPDP.",
-  },
-  {
-    title: "Minggu pertama di Riverside",
-    body: `Daftarkan email di halaman promo Chase untuk dapat kode promo $${CHASE_PROMO_BONUS}, lalu buka rekening Chase Secure Banking di cabang terdekat. Tunjukkan email kode promo ke banker, bawa paspor, DS-2019/I-20, dan bukti alamat AS. Aktifkan Zelle dengan nomor HP AS (mis. dari Tello).`,
-  },
-  {
-    title: "Saat dana LPDP cair (bulan pertama)",
-    body: `Dana $${(MONTHLY * MONTHS).toLocaleString("id-ID")} masuk sekaligus untuk 3 bulan. Bagi sendiri jadi jatah $${MONTHLY.toLocaleString("id-ID")} per bulan supaya tidak habis di awal. Kalau dana diterima di Mandiri dan perlu dipindah ke Chase, pakai Wise atau Flip, jangan transfer langsung dari bank.`,
-  },
-  {
-    title: "Sebelum pulang (Desember)",
-    body: "Habiskan atau kirim balik sisa saldo Chase ke Mandiri lewat Remitly atau Panda Remit (bukan wire dari Chase), lalu tutup rekeningnya di cabang supaya tidak ada biaya bulanan setelah kamu pulang.",
-  },
-];
 
 type StoreApp = { name: string; playStore: string; appStore: string };
 
@@ -292,11 +361,21 @@ const livin: StoreApp = {
 
 const storeApps: Record<string, StoreApp> = {
   idr: livin,
-  usd: livin,
+  multi: livin,
   chase: {
     name: "Chase Mobile",
     playStore: "https://play.google.com/store/apps/details?id=com.chase.sig.android",
     appStore: "https://apps.apple.com/app/id298867247",
+  },
+  wellsfargo: {
+    name: "Wells Fargo Mobile",
+    playStore: "https://play.google.com/store/apps/details?id=com.wf.wellsfargomobile",
+    appStore: "https://apps.apple.com/app/id311548709",
+  },
+  bofa: {
+    name: "Bank of America",
+    playStore: "https://play.google.com/store/apps/details?id=com.infonow.bofa",
+    appStore: "https://apps.apple.com/app/id284847138",
   },
   flip: {
     name: "Flip",
@@ -386,6 +465,128 @@ function BankCard({ bank }: { bank: Bank }) {
   );
 }
 
+
+function StepList({ steps, start = 1 }: { steps: Step[]; start?: number }) {
+  return (
+    <ol className="divide-y divide-line">
+      {steps.map((s, i) => (
+        <li key={s.title} className="grid grid-cols-[auto_1fr] gap-x-4 px-4 py-3.5 sm:px-5">
+          <span className="tnum flex h-7 w-7 items-center justify-center rounded-full border-2 border-brand/40 font-display text-xs font-semibold text-brand">
+            {start + i}
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-ink">{s.title}</span>
+            <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">{s.body}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Tutorial({
+  id,
+  eyebrow,
+  title,
+  intro,
+  steps,
+  note,
+  open = false,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  steps: Step[];
+  note?: string;
+  open?: boolean;
+}) {
+  return (
+    <details id={id} open={open} className="group scroll-mt-20 overflow-hidden rounded-lg border border-line bg-surface">
+      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-4 transition-colors hover:bg-surface-2 sm:px-5 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[0.62rem] font-semibold uppercase tracking-eyebrow text-gold">{eyebrow}</span>
+          <span className="mt-0.5 block font-display text-lg font-semibold text-ink">{title}</span>
+          <span className="mt-1 block text-sm leading-relaxed text-ink-muted">{intro}</span>
+        </span>
+        <Icon name="chevron-down" className="h-5 w-5 shrink-0 text-ink-subtle transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-line">
+        <StepList steps={steps} />
+        {note && (
+          <p className="flex gap-2 border-t border-line bg-gold-soft px-4 py-3 text-xs leading-relaxed text-ink sm:px-5">
+            <Icon name="info" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+            <span>{note}</span>
+          </p>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function UsBankCard({ bank }: { bank: Bank }) {
+  return (
+    <article className="flex flex-col rounded-lg border border-line bg-surface">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
+        <span className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">{bank.kind}</span>
+        <h3 className="mt-1 font-display text-lg font-semibold text-ink">{bank.name}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{bank.role}</p>
+      </header>
+      <div className="flex flex-1 flex-col gap-5 px-4 py-4 sm:px-5">
+        {bank.docs && (
+          <div>
+            <h4 className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-brand">Yang biasanya dibawa</h4>
+            <ul className="mt-2 space-y-1.5">
+              {bank.docs.map((d) => (
+                <li key={d} className="flex gap-2 text-sm leading-relaxed text-ink">
+                  <Icon name="file-text" className="mt-[0.2rem] h-3.5 w-3.5 shrink-0 text-brand" />
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h4 className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-success">Kelebihan</h4>
+          <ul className="mt-2 space-y-2">
+            {bank.pros.map((p) => (
+              <li key={p} className="flex gap-2 text-sm leading-relaxed text-ink">
+                <Icon name="check" className="mt-[0.2rem] h-3.5 w-3.5 shrink-0 text-success" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-danger">Kekurangan</h4>
+          <ul className="mt-2 space-y-2">
+            {bank.cons.map((c) => (
+              <li key={c} className="flex gap-2 text-sm leading-relaxed text-ink">
+                <Icon name="x" className="mt-[0.2rem] h-3.5 w-3.5 shrink-0 text-danger" />
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <footer className="flex flex-col gap-3 border-t border-line px-4 py-3 sm:px-5">
+        {bank.url && (
+          <a
+            href={bank.url.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-brand px-3 py-2 text-sm font-semibold text-brand-on transition hover:bg-brand-hover"
+          >
+            {bank.url.label}
+            <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+          </a>
+        )}
+        {storeApps[bank.id] && <StoreLinks app={storeApps[bank.id]} />}
+      </footer>
+    </article>
+  );
+}
+
 export default function LpdpFundsPage() {
   return (
     <div className="min-h-screen bg-canvas">
@@ -425,19 +626,11 @@ export default function LpdpFundsPage() {
           </div>
 
           <h1 className="mt-4 font-display sm:mt-6 text-display-xs font-semibold text-ink sm:text-display-md">
-            Penerimaan Dana LPDP &amp; Pilihan Rekening
+            Rekening untuk Dana LPDP
           </h1>
           <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-ink-muted sm:text-lg">
-            Pada angkatan 2026, setiap peserta menerima ${MONTHLY.toLocaleString("id-ID")} per bulan selama {MONTHS}{" "}
-            bulan. Halaman ini membandingkan tiga tempat menampung dana itu: Mandiri Rupiah, Mandiri Multicurrency, dan
-            Chase, beserta kelebihan dan kekurangannya.
-          </p>
-          <p className="mt-4 flex max-w-2xl items-start gap-2.5 rounded-lg border border-gold/30 bg-gold-soft px-4 py-3 text-sm leading-relaxed text-ink">
-            <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <span>
-              Besaran dana, kurs, biaya admin, dan promo bank di halaman ini berasal dari pengalaman angkatan 2026.
-              Angkanya bisa berbeda untuk angkatan Anda; ubah asumsinya di kalkulator dan cek ulang ke bank.
-            </span>
+            Satu rekening yang kami sarankan untuk menerima living allowance selama di Riverside, lengkap dengan cara
+            membukanya, menghubungkan kartu debit, dan mengajukan pencairan ke rekening itu.
           </p>
 
           <dl className="mt-6 grid grid-cols-2 sm:mt-9 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
@@ -450,100 +643,234 @@ export default function LpdpFundsPage() {
           </dl>
         </header>
 
-        {/* Ringkasan biaya admin */}
+        {/* Rekomendasi */}
         <section className="pt-7 sm:pt-10">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Ringkasan biaya admin</h2>
-            <a href="#biaya" className="shrink-0 text-xs font-semibold text-brand hover:underline">
-              Rincian &amp; ubah asumsi ↓
-            </a>
-          </div>
-          <div className="mt-4 sm:mt-6">
-            <FeeSummary />
-          </div>
-        </section>
-
-        {/* Rekomendasi singkat */}
-        <section className="pt-8 sm:pt-10">
-          <div className="rounded-lg border border-brand/30 bg-brand-soft px-4 py-4 sm:px-5 sm:py-5">
-            <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-brand">
-              <Icon name="bulb" className="h-4 w-4" />
-              Rekomendasi
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink sm:text-[0.95rem]">
-              Pilih pencairan <strong>dalam Dollar</strong>. Pencairan Rupiah kena kurs dua kali: dikonversi LPDP saat
-              pencairan, lalu kena admin kurs lagi setiap dipakai di AS. Untuk tujuan USD-nya:{" "}
-              <strong>Mandiri Multicurrency</strong> paling hemat kalau tarik tunai cukup sekali sebulan dan sisanya
-              belanja pakai kartu. <strong>Chase</strong> lebih hemat kalau sering tarik tunai (2× sebulan atau lebih)
-              atau butuh Zelle untuk patungan sewa, HP, dan WiFi. Kalau dana masuk ke Mandiri tapi tetap butuh Chase,
-              pindahkan lewat Wise atau Flip, <strong>jangan</strong> transfer langsung dari bank (lihat bagian
-              Transfer antar mata uang).
-            </p>
-          </div>
-        </section>
-
-        {/* Opsi pencairan */}
-        <section className="pt-10 sm:pt-14">
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Opsi pencairan dari LPDP</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            LPDP bisa mentransfer dalam Rupiah atau Dollar. Pilihan mata uang menentukan rekening tujuannya.
-          </p>
-          <div className="mt-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:mt-7 sm:grid-cols-3">
-            {payouts.map((o) => (
-              <div key={o.bank} className="bg-surface px-4 py-4">
-                <span className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-gold">{o.currency}</span>
-                <p className="mt-1 font-display text-base font-semibold text-ink">{o.bank}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{o.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Promo Chase */}
-        <section id="promo-chase" className="scroll-mt-20 pt-10 sm:pt-14">
-          <div className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
-            <div className="flex flex-col gap-4 border-b border-line bg-gold-soft px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-              <div>
-                <p className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-gold">
-                  Promo Chase · berlaku s.d. 27 Jan 2027
-                </p>
-                <h2 className="mt-1 font-display text-xl font-semibold text-ink sm:text-display-sm">
-                  Bonus ${CHASE_PROMO_BONUS} buka rekening Chase
-                </h2>
-                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-muted">
-                  Untuk nasabah baru Chase Secure Banking. Cukup tulis email di halaman promo, lalu tunjukkan email
-                  kode promonya ke banker di kantor cabang.
-                </p>
-              </div>
-              <a
-                href={CHASE_PROMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-brand px-4 py-2.5 text-sm font-semibold text-brand-on shadow-subtle transition hover:bg-brand-hover"
-              >
-                Ambil kode promo
-                <Icon name="arrow-up-right" className="h-4 w-4" />
-              </a>
-            </div>
-            <ol className="divide-y divide-line">
-              {promoSteps.map((p, i) => (
-                <li key={p.title} className="grid grid-cols-[auto_1fr] gap-x-4 px-4 py-3.5 sm:px-5">
-                  <span className="tnum font-display text-sm font-semibold text-gold">{String(i + 1).padStart(2, "0")}</span>
+          <div className="overflow-hidden rounded-lg border border-brand/30 bg-brand-soft">
+            <div className="px-4 py-5 sm:px-6 sm:py-6">
+              <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-brand">
+                <Icon name="bulb" className="h-4 w-4" />
+                Rekomendasi
+              </p>
+              <h2 className="mt-2 font-display text-xl font-semibold text-ink sm:text-display-sm">
+                Terima dana dalam Dollar di Mandiri Multicurrency
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink sm:text-[0.95rem]">
+                <li className="flex gap-2">
+                  <Icon name="check" className="mt-[0.3rem] h-4 w-4 shrink-0 text-success" />
                   <span>
-                    <span className="block text-sm font-semibold text-ink">{p.title}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-ink-muted">{p.body}</span>
+                    <strong>Tanpa konversi.</strong> Dana masuk utuh dalam USD dan dipakai di AS juga dalam USD, jadi
+                    tidak kena admin kurs 1,5–2% di setiap transaksi.
                   </span>
                 </li>
+                <li className="flex gap-2">
+                  <Icon name="check" className="mt-[0.3rem] h-4 w-4 shrink-0 text-success" />
+                  <span>
+                    <strong>Cukup satu kartu.</strong> Kartu debit Mandiri Visa yang sudah kamu punya tinggal
+                    dihubungkan ke saldo USD.
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <Icon name="check" className="mt-[0.3rem] h-4 w-4 shrink-0 text-success" />
+                  <span>
+                    <strong>Aman setelah pulang.</strong> Rekeningnya di Indonesia, jadi tidak ada yang perlu ditutup dan
+                    sisa dana tetap tersimpan.
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <nav className="grid border-t border-brand/20 bg-surface/60 text-sm sm:grid-cols-3">
+              {[
+                { href: "#buka-multicurrency", label: "1. Buka rekening" },
+                { href: "#hubungkan-kartu", label: "2. Hubungkan kartu" },
+                { href: "#ajukan-dana", label: "3. Ajukan pencairan" },
+              ].map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="flex items-center justify-between gap-2 border-b border-brand/15 px-4 py-3 font-semibold text-brand transition hover:bg-brand-soft sm:border-b-0 sm:border-r sm:last:border-r-0"
+                >
+                  {l.label}
+                  <Icon name="arrow-right" className="h-4 w-4" />
+                </a>
               ))}
-            </ol>
-            <p className="flex gap-2 border-t border-line bg-warn-soft px-4 py-3 text-xs leading-relaxed text-ink sm:px-5">
-              <Icon name="alert" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn" />
-              <span>
-                Bonus hanya dibayar kalau rekening masih terbuka saat pencairan. Program selesai 25 Des, jadi kejar 10
-                transaksi secepatnya dan jangan tutup rekening sebelum bonus masuk. Promo tidak berlaku bagi yang
-                sudah punya rekening checking Chase.
-              </span>
+            </nav>
+          </div>
+        </section>
+
+        {/* Tutorial */}
+        <section className="pt-10 sm:pt-14">
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Tutorial</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Kerjakan sebelum berangkat. Nama menu di Livin&apos; bisa sedikit berbeda antarversi aplikasi.
+          </p>
+          <div className="mt-5 space-y-3 sm:mt-7">
+            <Tutorial
+              id="buka-multicurrency"
+              eyebrow="Langkah 1 · sekitar 10 menit"
+              title="Membuka Mandiri Multicurrency di Livin'"
+              intro="Satu set rekening berisi rekening utama dan sub-rekening untuk mata uang lain; cukup buka USD."
+              steps={openSteps}
+              note="Mandiri kadang punya promo pembukaan Multicurrency (mis. cashback dengan kode referral). Cek halaman promo resmi Bank Mandiri sebelum membuka rekening."
+              open
+            />
+            <Tutorial
+              id="hubungkan-kartu"
+              eyebrow="Langkah 2 · sekitar 5 menit"
+              title="Menghubungkan kartu debit ke saldo USD"
+              intro="Supaya belanja dan tarik tunai di AS langsung memotong Dollar, tanpa konversi ke Rupiah."
+              steps={cardSteps}
+            />
+            <Tutorial
+              id="ajukan-dana"
+              eyebrow="Langkah 3 · sebelum pencairan"
+              title="Mengajukan living allowance ke rekening Multicurrency"
+              intro="Alur umum berdasarkan e-Beasiswa LPDP dan pengalaman angkatan 2026; ikuti arahan panitia bila berbeda."
+              steps={fundSteps}
+              note="Bila rekening belum tervalidasi karena masa pembiayaan belum dimulai, statusnya tetap menunggu validasi. Isi data rekening sedini mungkin supaya pencairan tidak tertunda."
+            />
+          </div>
+        </section>
+
+        {/* Perbandingan dengan Rupiah */}
+        <section id="banding-rupiah" className="scroll-mt-20 pt-10 sm:pt-14">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">
+              Kalau tetap memakai Rupiah
+            </h2>
+            <a href="#biaya" className="shrink-0 text-xs font-semibold text-brand hover:underline">
+              Ubah asumsi ↓
+            </a>
+          </div>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Perbandingan biaya kalau dana LPDP tetap dicairkan dalam Rupiah ke tabungan Mandiri biasa, lalu dipakai di AS
+            selama {MONTHS} bulan.
+          </p>
+          <div className="mt-5 sm:mt-7">
+            <FeeSummary />
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {banks.map((b) => (
+              <BankCard key={b.id} bank={b} />
+            ))}
+          </div>
+
+          <div className="mt-6 overflow-x-auto rounded-lg border border-line">
+            <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+              <thead className="bg-surface-2">
+                <tr>
+                  <th className="px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle"></th>
+                  <th className="px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-brand">Multicurrency</th>
+                  <th className="px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">Tetap Rupiah</th>
+                </tr>
+              </thead>
+              <tbody className="bg-surface">
+                {rows.map((r) => (
+                  <tr key={r.label} className="border-t border-line">
+                    <th scope="row" className="px-4 py-3 font-medium text-ink-muted">
+                      {r.label}
+                    </th>
+                    {r.values.map((v, i) => (
+                      <td key={i} className="px-4 py-3 text-ink">
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Rincian biaya admin */}
+        <section id="biaya" className="scroll-mt-20 pt-10 sm:pt-14">
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rincian biaya admin</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Simulasi untuk dana ${MONTHLY.toLocaleString("id-ID")} per bulan yang seluruhnya dipakai di AS selama{" "}
+            {MONTHS} bulan. Ubah asumsi di bawah (mis. jumlah tarik tunai per bulan); ringkasan di atas ikut berubah.
+          </p>
+
+          <div className="mt-5 sm:mt-7">
+            <FeeCalculator />
+          </div>
+
+          <div className="mt-6 rounded-lg border border-line bg-surface px-4 py-4 sm:px-5">
+            <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
+              <Icon name="info" className="h-4 w-4" />
+              Asumsi perhitungan
             </p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
+              <li>
+                Contoh angkatan 2026: dana ${(MONTHLY * MONTHS).toLocaleString("id-ID")} cair <strong>sekali</strong>{" "}
+                untuk {MONTHS} bulan, lalu dipakai merata ${MONTHLY.toLocaleString("id-ID")} per bulan. Untuk Rupiah,
+                dana yang masuk dianggap ${(MONTHLY * MONTHS).toLocaleString("id-ID")} × kurs normal.
+              </li>
+              <li>
+                Seluruh dana bulanan ditarik tunai atau dibelanjakan di AS. Jumlah tarikan dibagi rata, jadi tarik 2×
+                berarti $1.000 sekali tarik.
+              </li>
+              <li>
+                Rupiah: setiap dolar dibeli dengan kurs normal + admin kurs {pct}% (mis. {rp(rate)} + {rp(markup)}).
+                Kurs normal diambil otomatis dari kuotasi pasar USD/IDR dan bisa diganti manual. Admin ATM AS juga
+                ditagih dalam Dollar, jadi ikut kena admin kurs.
+              </li>
+              <li>
+                Admin ATM AS ${US_ATM_FEE} memakai contoh ATM SchoolsFirst FCU. ATM lain bisa lebih mahal, dan beberapa
+                ATM membatasi jumlah sekali tarik.
+              </li>
+              <li>
+                Biaya Multicurrency (${MULTI_MONTHLY_FEE}/bulan dan ${MULTI_ATM_FEE} per tarik tunai) adalah catatan
+                angkatan 2026. Cek tabel biaya terbaru di situs Bank Mandiri.
+              </li>
+              <li>Admin bulanan tabungan Rupiah biasa tidak dihitung, karena tetap dibayar dengan atau tanpa program.</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Rekening bank AS */}
+        <section id="bank-as" className="scroll-mt-20 pt-10 sm:pt-14">
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rekening bank AS tanpa SSN</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Opsional. Rekening bank AS berguna untuk <strong>Zelle</strong> (patungan sewa, HP, dan WiFi) dan tarik tunai
+            gratis di ATM bank itu sendiri. Ketiga bank di bawah umumnya bisa dibuka peserta J-1 tanpa SSN setelah tiba
+            di AS. Dana LPDP tetap disarankan masuk ke Mandiri Multicurrency; rekening AS cukup diisi secukupnya.
+          </p>
+
+          <div className="mt-5 rounded-lg border border-warn/40 bg-warn-soft px-4 py-4 sm:px-5">
+            <p className="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-eyebrow text-warn">
+              <Icon name="alert" className="h-4 w-4" />
+              Bonus & biaya: cek langsung ke situs bank
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">
+              Bank AS sering memberi <strong>bonus buka rekening</strong> untuk nasabah baru, tetapi nominal, syarat
+              (mis. jumlah transaksi atau setoran), dan masa berlakunya selalu berubah. Karena panduan ini dipakai lintas
+              angkatan, kami tidak mencantumkan angkanya. Buka tautan resmi tiap bank, baca syarat promo dan biaya
+              bulanan terbaru, dan pastikan bonus bisa didapat sebelum program selesai. Bonus dihitung sebagai pendapatan
+              bunga, sehingga bisa dilaporkan untuk pajak.
+            </p>
+          </div>
+
+          <div className="mt-5 grid gap-4 lg:grid-cols-3">
+            {usBanks.map((b) => (
+              <UsBankCard key={b.id} bank={b} />
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-lg border border-line bg-surface px-4 py-4 sm:px-5">
+            <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
+              <Icon name="info" className="h-4 w-4" />
+              Tips membuka rekening
+            </p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
+              <li>Bawa dokumen asli dan buat janji temu lewat situs bank; pembukaan tanpa SSN biasanya dilayani di cabang.</li>
+              <li>Siapkan nomor HP AS lebih dulu (lihat bagian di bawah) untuk verifikasi dan aktivasi Zelle.</li>
+              <li>
+                Isi rekening AS lewat Wise dari Rupiah, atau tarik tunai dari Multicurrency lalu setor tunai. Hindari transfer
+                SWIFT dari bank Indonesia karena kena potongan berlapis (penerima biasanya memotong sekitar $
+                {US_INCOMING_WIRE_FEE}).
+              </li>
+              <li>Tanyakan apakah rekening bisa tetap dibuka setelah pulang. Kalau tidak, kosongkan dan tutup sebelum berangkat.</li>
+            </ul>
           </div>
         </section>
 
@@ -551,7 +878,7 @@ export default function LpdpFundsPage() {
         <section id="nomor-us" className="scroll-mt-20 pt-10 sm:pt-14">
           <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Punya nomor HP AS</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            Nomor AS dibutuhkan untuk mengaktifkan Zelle, menerima kode OTP dari Chase, dan dihubungi pihak kampus
+            Nomor AS dibutuhkan untuk mengaktifkan Zelle, menerima kode OTP dari bank AS, dan dihubungi pihak kampus
             atau housing. Salah satu opsinya adalah <strong>Tello</strong>.
           </p>
 
@@ -615,8 +942,8 @@ export default function LpdpFundsPage() {
         <section id="transfer" className="scroll-mt-20 pt-10 sm:pt-14">
           <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Transfer antar mata uang</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            Kalau dana diterima dalam Rupiah tapi perlu Dollar di rekening Chase, atau sebaliknya ingin mengirim sisa
-            Dollar pulang ke Indonesia.
+            Kalau perlu mengisi rekening bank AS dari Rupiah, atau sebaliknya ingin mengirim sisa Dollar pulang ke
+            Indonesia.
           </p>
 
           <div className="mt-5 rounded-lg border border-danger/40 bg-danger-soft px-4 py-4 sm:px-5">
@@ -626,20 +953,20 @@ export default function LpdpFundsPage() {
             </p>
             <p className="mt-2 text-sm leading-relaxed text-ink">
               <strong>Jangan sekali-kali</strong> mengirim langsung dari bank lokal Indonesia (Mandiri Rupiah maupun
-              Mandiri Multicurrency/Dollar) ke bank lokal AS seperti Chase, dan sebaliknya. Transfer antarbank lewat
+              Mandiri Multicurrency/Dollar) ke bank lokal AS seperti Chase, Wells Fargo, atau Bank of America, dan sebaliknya. Transfer antarbank lewat
               SWIFT kena banyak biaya:
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink">
               <li>biaya kirim dari bank pengirim,</li>
               <li>biaya bank perantara (koresponden) yang memotong di tengah jalan,</li>
               <li>
-                <strong>potongan bank penerima ${CHASE_INCOMING_WIRE_FEE}</strong> setiap kali dana masuk ke Chase,
+                <strong>potongan bank penerima</strong> (sekitar ${US_INCOMING_WIRE_FEE}) setiap kali dana masuk ke bank AS,
               </li>
               <li>dan untuk Rupiah, kurs bank yang lebih jelek.</li>
             </ul>
             <p className="mt-2 text-sm leading-relaxed text-ink">
-              Selalu pakai aplikasi transfer di bawah ini. Pengecualian satu-satunya adalah pencairan dari LPDP sendiri,
-              yang memang dihitung sekali potong ${CHASE_INCOMING_WIRE_FEE} di kalkulator.
+              Selalu pakai aplikasi transfer di bawah ini. Dana LPDP sendiri sebaiknya langsung dicairkan ke Mandiri
+              Multicurrency, jadi tidak perlu dipindah lewat SWIFT.
             </p>
           </div>
 
@@ -683,105 +1010,6 @@ export default function LpdpFundsPage() {
           </div>
         </section>
 
-        {/* Kartu per bank */}
-        <section className="pt-10 sm:pt-14">
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Kelebihan &amp; kekurangan</h2>
-          <div className="mt-5 grid gap-4 sm:mt-7 lg:grid-cols-3">
-            {banks.map((b) => (
-              <BankCard key={b.id} bank={b} />
-            ))}
-          </div>
-        </section>
-
-        {/* Tabel perbandingan */}
-        <section className="pt-10 sm:pt-14">
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Perbandingan sekilas</h2>
-          <div className="mt-5 overflow-x-auto rounded-lg border border-line sm:mt-7">
-            <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
-              <thead className="bg-surface-2">
-                <tr>
-                  <th className="px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle"></th>
-                  {banks.map((b) => (
-                    <th
-                      key={b.id}
-                      className="px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle"
-                    >
-                      {b.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="bg-surface">
-                {rows.map((r) => (
-                  <tr key={r.label} className="border-t border-line">
-                    <th scope="row" className="px-4 py-3 font-medium text-ink-muted">
-                      {r.label}
-                    </th>
-                    {r.values.map((v, i) => (
-                      <td key={i} className="px-4 py-3 text-ink">
-                        {v}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Rincian biaya admin */}
-        <section id="biaya" className="scroll-mt-20 pt-10 sm:pt-14">
-          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Rincian biaya admin</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            Simulasi untuk dana ${MONTHLY.toLocaleString("id-ID")} per bulan yang seluruhnya dipakai di AS selama{" "}
-            {MONTHS} bulan. Ubah asumsi di bawah (mis. jumlah tarik tunai per bulan); ringkasan di atas halaman ikut
-            berubah.
-          </p>
-
-          <div className="mt-5 sm:mt-7">
-            <FeeCalculator />
-          </div>
-
-          <div className="mt-6 rounded-lg border border-line bg-surface px-4 py-4 sm:px-5">
-            <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
-              <Icon name="info" className="h-4 w-4" />
-              Asumsi perhitungan
-            </p>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
-              <li>
-                Dana LPDP ${(MONTHLY * MONTHS).toLocaleString("id-ID")} cair <strong>sekali</strong> di bulan pertama
-                untuk {MONTHS} bulan, lalu dipakai merata ${MONTHLY.toLocaleString("id-ID")} per bulan. Untuk Mandiri
-                Rupiah, dana yang masuk dianggap ${(MONTHLY * MONTHS).toLocaleString("id-ID")} × kurs normal, karena
-                LPDP mengonversinya dengan kurs dolar saat pencairan.
-              </li>
-              <li>
-                Seluruh dana bulanan ditarik tunai atau dibelanjakan di AS. Jumlah tarikan dibagi rata, jadi
-                tarik 2× berarti $1.000 sekali tarik.
-              </li>
-              <li>
-                Mandiri Rupiah: setiap dolar dibeli dengan kurs normal + admin kurs {pct}% (mis. {rp(rate)} +{" "}
-                {rp(markup)}). Kurs normal diambil otomatis dari kuotasi pasar USD/IDR (setara yang tampil di
-                Google) dan diperbarui tiap 10 menit; bisa diganti manual.
-                Admin ATM AS $3 juga ditagih dalam Dollar, jadi ikut kena admin kurs.
-              </li>
-              <li>
-                Admin ATM AS $3 memakai contoh ATM SchoolsFirst FCU. ATM lain bisa lebih mahal, dan beberapa ATM
-                membatasi jumlah sekali tarik, jadi $2.000 mungkin perlu ditarik lebih dari sekali.
-              </li>
-              <li>
-                Chase: dana LPDP dikirim langsung ke Chase sekali, jadi potongan terima transfer $
-                {CHASE_INCOMING_WIRE_FEE} hanya terjadi satu kali. Biaya bulanan ${CHASE_MONTHLY_FEE.toLocaleString("id-ID", { minimumFractionDigits: 2 })} tetap
-                ditagih {MONTHS} bulan. Tarik tunai selalu di ATM Chase.
-              </li>
-              <li>
-                &quot;Bisa dipakai di AS&quot; = dolar yang benar-benar sampai di tangan setelah semua biaya. Untuk
-                Mandiri Rupiah, ini bergantung pada kurs dolar yang dipakai LPDP saat pencairan. Isi kolom &quot;Dana
-                Rupiah 3 bulan&quot; dengan angka yang benar-benar diterima.
-              </li>
-              <li>Admin bulanan tabungan Rupiah biasa tidak dihitung, karena tetap dibayar dengan atau tanpa program.</li>
-            </ul>
-          </div>
-        </section>
 
         {/* Unduh aplikasi */}
         <section id="aplikasi" className="scroll-mt-20 pt-10 sm:pt-14">
@@ -827,22 +1055,18 @@ export default function LpdpFundsPage() {
               Perlu dicek ulang
             </p>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
-              <li>Kurs dolar yang dipakai LPDP kalau memilih pencairan Rupiah, dan batas waktu menyerahkan data rekening.</li>
-              <li>
-                Apakah transfer LPDP dihitung sebagai &quot;qualifying deposit&quot; $250 yang membebaskan biaya bulanan
-                Chase $4,95. Kalau ya, biaya bulanan Chase bisa jadi $0.
-              </li>
-              <li>
-                Biaya bulanan dan biaya terima transfer di Chase untuk jenis rekening yang dibuka, serta apakah ada
-                cara membebaskannya.
-              </li>
-              <li>Biaya tarik tunai Mandiri di ATM luar negeri dan batas tarik tunai harian kartu debit.</li>
+              <li>Besaran living allowance, jadwal pencairan, dan jalur penyerahan data rekening untuk angkatanmu.</li>
+              <li>Apakah pencairan dalam USD ke rekening valas bank Indonesia diterima untuk program yang kamu ikuti.</li>
+              <li>Biaya bulanan, setoran awal, dan biaya tarik tunai luar negeri Mandiri Multicurrency di tabel biaya terbaru.</li>
+              <li>Batas tarik tunai harian kartu debit Mandiri di luar negeri.</li>
+              <li>Promo, biaya bulanan, dan syarat pembukaan rekening di situs resmi Chase, Wells Fargo, dan Bank of America.</li>
             </ul>
           </div>
         </section>
 
         <p className="mt-10 border-t border-line pt-6 sm:mt-12 text-xs leading-relaxed text-ink-subtle">
-          Ini catatan persiapan pribadi, bukan saran keuangan resmi LPDP, Bank Mandiri, atau Chase. Lihat juga tahap{" "}
+          Ini catatan persiapan dari alumni, bukan saran keuangan resmi LPDP, Bank Mandiri, atau bank AS mana pun. Lihat
+          juga tahap{" "}
           <Link href="/tahap/budget-keuangan" className="underline hover:text-brand">
             Budget &amp; Keuangan
           </Link>{" "}

@@ -1,6 +1,7 @@
-// Asumsi biaya admin untuk halaman /dana-lpdp. Semua angka berasal dari
-// catatan peserta (Okt 2026) dan bisa berubah — cek ulang ke bank sebelum
-// dipakai sebagai patokan.
+// Asumsi biaya admin untuk halaman /dana-lpdp: perbandingan menerima dana
+// LPDP di Mandiri Multicurrency (USD) vs tetap di Mandiri Rupiah. Angka
+// berasal dari catatan peserta angkatan 2026 dan bisa berubah; cek ulang ke
+// bank sebelum dipakai sebagai patokan.
 
 export const MONTHLY_USD = 2000;
 export const MONTHS = 3;
@@ -15,8 +16,6 @@ export type Assumptions = {
   markupPct: number;
   /** Berapa kali tarik tunai di ATM AS setiap bulan. */
   withdrawalsPerMonth: number;
-  /** Ikut promo buka rekening Chase Secure Banking ($175). */
-  chasePromo: boolean;
 };
 
 export const DEFAULT_ASSUMPTIONS: Assumptions = {
@@ -25,7 +24,6 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   // Rp324 di atas kurs Rp17.800, sesuai catatan peserta (rentang 1,5–2%).
   markupPct: 1.82,
   withdrawalsPerMonth: 1,
-  chasePromo: true,
 };
 
 /** Biaya ATM pemilik mesin di AS, mis. SchoolsFirst FCU. */
@@ -35,17 +33,13 @@ export const MANDIRI_IDR_ATM_FEE = 25_000;
 /** Mandiri Multicurrency: biaya bulanan saldo USD dan biaya tarik tunai luar negeri. */
 export const MULTI_MONTHLY_FEE = 1;
 export const MULTI_ATM_FEE = 2;
-/** Chase Secure Banking: biaya terima transfer internasional dan biaya bulanan. */
-export const CHASE_INCOMING_WIRE_FEE = 15;
-export const CHASE_MONTHLY_FEE = 4.95;
-/** Promo nasabah baru Chase Secure Banking, berlaku s.d. 27 Jan 2027. */
-export const CHASE_PROMO_BONUS = 175;
-export const CHASE_PROMO_URL = "https://account.chase.com/consumer/banking/secure-banking-offer";
+/** Contoh potongan bank AS saat menerima transfer internasional (SWIFT/wire). */
+export const US_INCOMING_WIRE_FEE = 15;
 
 export type FeeLine = { label: string; detail: string; amount: number };
 
 export type BankCost = {
-  id: "idr" | "multi" | "chase";
+  id: "idr" | "multi";
   name: string;
   currency: "IDR" | "USD";
   /** Biaya sekali bayar selama program (mis. potongan dana masuk). */
@@ -97,42 +91,7 @@ export function computeCosts(a: Assumptions): BankCost[] {
   ];
   const multiTotal = sum(multiMonthly) * MONTHS;
 
-  // Dana LPDP $6.000 masuk sekali di bulan pertama, jadi potongan terima
-  // transfer hanya terjadi satu kali.
-  const chaseOneTime: FeeLine[] = [
-    {
-      label: "Potongan terima transfer",
-      detail: `1 × $${CHASE_INCOMING_WIRE_FEE}, saat $${TOTAL_USD.toLocaleString("id-ID")} masuk`,
-      amount: CHASE_INCOMING_WIRE_FEE,
-    },
-    ...(a.chasePromo
-      ? [
-          {
-            label: "Bonus promo buka rekening",
-            detail: "Setelah 10 transaksi dalam 60 hari",
-            amount: -CHASE_PROMO_BONUS,
-          },
-        ]
-      : []),
-  ];
-  const chaseMonthly: FeeLine[] = [
-    { label: "Biaya bulanan", detail: `1 × $${CHASE_MONTHLY_FEE.toLocaleString("id-ID")}`, amount: CHASE_MONTHLY_FEE },
-    { label: "Tarik tunai di ATM Chase", detail: `${n} × $0`, amount: 0 },
-  ];
-  const chaseTotal = sum(chaseOneTime) + sum(chaseMonthly) * MONTHS;
-
   return [
-    {
-      id: "idr",
-      name: "Mandiri Rupiah",
-      currency: "IDR",
-      oneTime: [],
-      monthly: idrMonthly,
-      monthlyTotal: idrMonthlyTotal,
-      totalFees: idrTotal,
-      totalFeesUsd: idrTotal / a.rate,
-      spendableUsd: idrSpendable,
-    },
     {
       id: "multi",
       name: "Mandiri Multicurrency",
@@ -145,15 +104,15 @@ export function computeCosts(a: Assumptions): BankCost[] {
       spendableUsd: TOTAL_USD - multiTotal,
     },
     {
-      id: "chase",
-      name: "Chase",
-      currency: "USD",
-      oneTime: chaseOneTime,
-      monthly: chaseMonthly,
-      monthlyTotal: sum(chaseMonthly),
-      totalFees: chaseTotal,
-      totalFeesUsd: chaseTotal,
-      spendableUsd: TOTAL_USD - chaseTotal,
+      id: "idr",
+      name: "Mandiri Rupiah",
+      currency: "IDR",
+      oneTime: [],
+      monthly: idrMonthly,
+      monthlyTotal: idrMonthlyTotal,
+      totalFees: idrTotal,
+      totalFeesUsd: idrTotal / a.rate,
+      spendableUsd: idrSpendable,
     },
   ];
 }
