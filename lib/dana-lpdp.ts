@@ -16,6 +16,13 @@ export type Assumptions = {
   markupPct: number;
   /** Berapa kali tarik tunai di ATM AS setiap bulan. */
   withdrawalsPerMonth: number;
+  /**
+   * Multicurrency: isi rekening bank AS (mis. Chase) lewat Transfer Valas
+   * Livin' sebulan sekali, lalu tarik tunai gratis di ATM bank itu.
+   */
+  viaUsBank: boolean;
+  /** Biaya bulanan rekening bank AS (0 bila dibebaskan). */
+  usBankMonthlyFee: number;
 };
 
 export const DEFAULT_ASSUMPTIONS: Assumptions = {
@@ -24,6 +31,8 @@ export const DEFAULT_ASSUMPTIONS: Assumptions = {
   // Rp324 di atas kurs Rp17.800, sesuai catatan peserta (rentang 1,5–2%).
   markupPct: 1.82,
   withdrawalsPerMonth: 1,
+  viaUsBank: true,
+  usBankMonthlyFee: 4.95,
 };
 
 /** Biaya ATM pemilik mesin di AS, mis. SchoolsFirst FCU. */
@@ -33,6 +42,8 @@ export const MANDIRI_IDR_ATM_FEE = 25_000;
 /** Mandiri Multicurrency: biaya bulanan saldo USD dan biaya tarik tunai luar negeri. */
 export const MULTI_MONTHLY_FEE = 1;
 export const MULTI_ATM_FEE = 2;
+/** Transfer Valas Livin' dari Multicurrency ke rekening bank AS (catatan angkatan 2026). */
+export const MANDIRI_US_TRANSFER_FEE = 2.5;
 /** Contoh potongan bank AS saat menerima transfer internasional (SWIFT/wire). */
 export const US_INCOMING_WIRE_FEE = 15;
 
@@ -84,11 +95,26 @@ export function computeCosts(a: Assumptions): BankCost[] {
   const idrFixedTotal = (idrMonthly[1].amount + idrMonthly[2].amount) * MONTHS;
   const idrSpendable = (a.idrReceived - idrFixedTotal) / cardRate;
 
-  const multiMonthly: FeeLine[] = [
-    { label: "Biaya bulanan saldo USD", detail: "1 × $1", amount: MULTI_MONTHLY_FEE },
-    { label: "Admin Mandiri tarik tunai", detail: `${n} × $${MULTI_ATM_FEE}`, amount: n * MULTI_ATM_FEE },
-    { label: "Admin ATM AS", detail: `${n} × $${US_ATM_FEE}`, amount: n * US_ATM_FEE },
-  ];
+  const multiMonthly: FeeLine[] = a.viaUsBank
+    ? [
+        { label: "Biaya bulanan saldo USD", detail: "1 × $1", amount: MULTI_MONTHLY_FEE },
+        {
+          label: "Transfer Valas Livin' ke bank AS",
+          detail: `1 × $${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")} (sekali sebulan)`,
+          amount: MANDIRI_US_TRANSFER_FEE,
+        },
+        {
+          label: "Biaya bulanan rekening bank AS",
+          detail: a.usBankMonthlyFee > 0 ? `1 × $${a.usBankMonthlyFee.toLocaleString("id-ID")}` : "Dibebaskan",
+          amount: a.usBankMonthlyFee,
+        },
+        { label: "Tarik tunai di ATM bank sendiri", detail: `${n} × $0`, amount: 0 },
+      ]
+    : [
+        { label: "Biaya bulanan saldo USD", detail: "1 × $1", amount: MULTI_MONTHLY_FEE },
+        { label: "Admin Mandiri tarik tunai", detail: `${n} × $${MULTI_ATM_FEE}`, amount: n * MULTI_ATM_FEE },
+        { label: "Admin ATM AS", detail: `${n} × $${US_ATM_FEE}`, amount: n * US_ATM_FEE },
+      ];
   const multiTotal = sum(multiMonthly) * MONTHS;
 
   return [

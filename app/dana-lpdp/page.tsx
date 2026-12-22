@@ -12,6 +12,7 @@ import {
   MONTHS,
   MULTI_ATM_FEE,
   MULTI_MONTHLY_FEE,
+  MANDIRI_US_TRANSFER_FEE,
   US_ATM_FEE,
   US_INCOMING_WIRE_FEE,
 } from "@/lib/dana-lpdp";
@@ -60,7 +61,7 @@ const banks: Bank[] = [
     ],
     cons: [
       `Biaya bulanan rekening utama (contoh angkatan 2026: $${MULTI_MONTHLY_FEE} per bulan)`,
-      `Tarik tunai di ATM AS kena admin Mandiri (contoh: $${MULTI_ATM_FEE}) + admin pemilik ATM (contoh: $${US_ATM_FEE})`,
+      `Tarik tunai langsung di ATM AS kena admin Mandiri (contoh: $${MULTI_ATM_FEE}) + admin pemilik ATM (contoh: $${US_ATM_FEE}); lebih hemat lewat rekening Chase (lihat bagian Tarik tunai)`,
       "Hanya kartu debit berlogo Visa yang bisa dihubungkan; kartu GPN saja perlu diganti dulu",
       "Tidak bisa Zelle; untuk patungan sewa, HP, atau WiFi tetap perlu rekening bank AS atau uang tunai",
     ],
@@ -92,7 +93,13 @@ const rows: Row[] = [
   { label: "Belanja di AS", values: ["Langsung potong USD", "Kena admin kurs"] },
   { label: "Admin kurs", values: ["Gratis", `+${pct}% (rentang 1,5–2%)`] },
   { label: "Biaya bulanan", values: [`$${MULTI_MONTHLY_FEE} (contoh)`, "Admin tabungan biasa"] },
-  { label: "Tarik tunai di AS", values: [`$${MULTI_ATM_FEE} + $${US_ATM_FEE} ATM`, `${rp(MANDIRI_IDR_ATM_FEE)} + $${US_ATM_FEE} ATM`] },
+  {
+    label: "Tarik tunai di AS",
+    values: [
+      `Lewat Chase: transfer $${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")}, ATM Chase gratis`,
+      `${rp(MANDIRI_IDR_ATM_FEE)} + $${US_ATM_FEE} ATM`,
+    ],
+  },
   { label: "Perlu dibuka", values: ["Lewat Livin'", "Sudah ada"] },
   { label: "Setelah pulang", values: ["Tetap dipakai", "Tetap dipakai"] },
 ];
@@ -168,6 +175,50 @@ const fundSteps: Step[] = [
   },
 ];
 
+const cashSteps: Step[] = [
+  {
+    title: "Buka rekening Chase dulu",
+    body: "Setelah tiba di Riverside, buka rekening checking di cabang Chase terdekat (alamat di bawah). Bawa paspor, DS-2019, cetakan I-94, dan alamat tinggal di AS.",
+  },
+  {
+    title: "Catat nomor rekening & routing number",
+    body: "Di aplikasi Chase Mobile, buka detail rekening untuk melihat account number dan routing number (ABA). Keduanya dibutuhkan untuk transfer dari Livin'.",
+  },
+  {
+    title: "Kirim dari Multicurrency lewat Transfer Valas Livin'",
+    body: `Di Livin', pilih Transfer Valas ke Luar Negeri, sumber dana rekening USD Multicurrency, mata uang tujuan USD (Amerika Serikat), lalu isi data rekening Chase. Biayanya sekitar $${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")} per transfer (catatan angkatan 2026); pastikan nominal biaya tampil di layar konfirmasi.`,
+  },
+  {
+    title: "Kirim sekaligus untuk sebulan",
+    body: "Karena biayanya per transfer, kirim jatah satu bulan sekaligus, bukan sedikit-sedikit. Simpan bukti transfernya.",
+  },
+  {
+    title: "Tarik tunai di ATM Chase",
+    body: "Setelah dana masuk, tarik tunai di ATM Chase tanpa biaya. Saldo di Chase juga bisa dipakai Zelle untuk patungan sewa, HP, dan WiFi.",
+  },
+];
+
+type Branch = { name: string; address: string; phone: string; note: string; maps: string };
+
+// Cabang Chase terdekat dari kampus UCR (dicek Des 2026). Jam buka bisa
+// berubah dan berbeda saat libur, jadi arahkan ke Google Maps.
+const chaseBranches: Branch[] = [
+  {
+    name: "Chase · University Ave",
+    address: "1299 University Ave, Suite 105, Riverside, CA 92507",
+    phone: "+1 951-782-8805",
+    note: "Paling dekat dari kampus, di sisi barat UCR sepanjang University Ave.",
+    maps: "https://www.google.com/maps/search/?api=1&query=Chase+Bank+1299+University+Ave+Riverside+CA+92507",
+  },
+  {
+    name: "Chase · Canyon Crest",
+    address: "5225 Canyon Crest Dr, Building 85, Riverside, CA 92507",
+    phone: "+1 951-684-4987",
+    note: "Di kompleks Canyon Crest Town Center, selatan kampus; dekat banyak housing mahasiswa.",
+    maps: "https://www.google.com/maps/search/?api=1&query=Chase+Bank+5225+Canyon+Crest+Dr+Riverside+CA+92507",
+  },
+];
+
 // Bank AS yang umumnya bisa dibuka tanpa SSN. Promo & biaya sengaja tidak
 // ditulis angkanya karena berubah-ubah; arahkan ke situs resmi bank.
 const usBanks: Bank[] = [
@@ -179,7 +230,8 @@ const usBanks: Bank[] = [
     docs: ["Paspor + visa J-1", "DS-2019 dan cetakan I-94", "Alamat tinggal di AS", "Identitas kedua (mis. kartu mahasiswa UCR)"],
     pros: [
       "Bisa Zelle untuk patungan sewa, HP, dan WiFi",
-      "Tarik tunai gratis di ATM Chase, yang banyak tersebar di Riverside",
+      "Bisa diisi dari Mandiri Multicurrency lewat Transfer Valas Livin' dengan biaya kecil",
+      "Tarik tunai gratis di ATM Chase, termasuk di dekat kampus UCR",
       "Sering ada bonus buka rekening untuk nasabah baru",
     ],
     cons: [
@@ -241,7 +293,7 @@ const steps = [
   },
   {
     title: "Minggu pertama di Riverside",
-    body: "Pakai kartu debit Mandiri untuk belanja dan tarik tunai. Kalau butuh Zelle untuk patungan, buka rekening bank AS (Chase, Wells Fargo, atau Bank of America) dan isi secukupnya lewat Wise atau setor tunai, bukan lewat transfer SWIFT.",
+    body: `Pakai kartu debit Mandiri untuk belanja. Buka rekening Chase di cabang dekat kampus, isi jatah sebulan dari Multicurrency lewat Transfer Valas Livin' (sekitar $${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")}), lalu tarik tunai di ATM Chase dan pakai Zelle untuk patungan.`,
   },
   {
     title: "Sebelum pulang",
@@ -678,16 +730,17 @@ export default function LpdpFundsPage() {
                 </li>
               </ul>
             </div>
-            <nav className="grid border-t border-brand/20 bg-surface/60 text-sm sm:grid-cols-3">
+            <nav className="grid border-t border-brand/20 bg-surface/60 text-sm sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { href: "#buka-multicurrency", label: "1. Buka rekening" },
                 { href: "#hubungkan-kartu", label: "2. Hubungkan kartu" },
                 { href: "#ajukan-dana", label: "3. Ajukan pencairan" },
+                { href: "#tarik-tunai", label: "4. Tarik tunai" },
               ].map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  className="flex items-center justify-between gap-2 border-b border-brand/15 px-4 py-3 font-semibold text-brand transition hover:bg-brand-soft sm:border-b-0 sm:border-r sm:last:border-r-0"
+                  className="flex items-center justify-between gap-2 border-b border-brand/15 px-4 py-3 font-semibold text-brand transition hover:bg-brand-soft lg:border-b-0 lg:border-r lg:last:border-r-0"
                 >
                   {l.label}
                   <Icon name="arrow-right" className="h-4 w-4" />
@@ -729,6 +782,86 @@ export default function LpdpFundsPage() {
               note="Bila rekening belum tervalidasi karena masa pembiayaan belum dimulai, statusnya tetap menunggu validasi. Isi data rekening sedini mungkin supaya pencairan tidak tertunda."
             />
           </div>
+        </section>
+
+        {/* Tarik tunai */}
+        <section id="tarik-tunai" className="scroll-mt-20 pt-10 sm:pt-14">
+          <h2 className="font-display text-xl font-semibold text-ink sm:text-display-sm">Tarik tunai: lewat Chase</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Kartu debit Mandiri paling pas untuk <strong>belanja</strong> (langsung memotong saldo USD tanpa biaya).
+            Untuk <strong>uang tunai</strong>, sebaiknya jangan tarik dari kartu Mandiri di ATM Amerika.
+          </p>
+
+          <div className="mt-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+            <div className="bg-surface px-4 py-4 sm:px-5">
+              <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-danger">
+                <Icon name="x" className="h-3.5 w-3.5" />
+                Hindari
+              </p>
+              <p className="mt-1.5 font-display text-base font-semibold text-ink">Kartu Mandiri di ATM AS</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                Setiap tarikan kena admin Mandiri (contoh: ${MULTI_ATM_FEE}) ditambah admin pemilik ATM (contoh: $
+                {US_ATM_FEE}), dan biaya itu berulang tiap kali tarik.
+              </p>
+            </div>
+            <div className="bg-success-soft/40 px-4 py-4 sm:px-5">
+              <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-success">
+                <Icon name="check" className="h-3.5 w-3.5" />
+                Lakukan
+              </p>
+              <p className="mt-1.5 font-display text-base font-semibold text-ink">Isi Chase, tarik di ATM Chase</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                Kirim dari Multicurrency ke rekening Chase lewat Transfer Valas Livin&apos; (sekitar $
+                {MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")} sekali kirim), lalu tarik tunai di ATM Chase tanpa biaya,
+                berapa kali pun.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 overflow-hidden rounded-lg border border-line bg-surface">
+            <p className="border-b border-line px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-gold sm:px-5">
+              Langkah-langkah
+            </p>
+            <StepList steps={cashSteps} />
+            <p className="flex gap-2 border-t border-line bg-gold-soft px-4 py-3 text-xs leading-relaxed text-ink sm:px-5">
+              <Icon name="info" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+              <span>
+                Rekening Chase biasanya punya biaya bulanan kecuali memenuhi syarat pembebasan. Masukkan biaya itu di
+                kalkulator di bawah untuk melihat apakah jalur ini tetap lebih hemat untuk pola tarik tunaimu.
+              </span>
+            </p>
+          </div>
+
+          <h3 className="mt-7 flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-eyebrow text-gold">
+            Cabang Chase terdekat dari kampus
+            <span className="h-px flex-1 bg-line" />
+          </h3>
+          <div className="mt-3 grid gap-4 md:grid-cols-2">
+            {chaseBranches.map((b) => (
+              <article key={b.name} className="flex flex-col rounded-lg border border-line bg-surface px-4 py-4 sm:px-5">
+                <span className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
+                  <Icon name="map-pin" className="h-3.5 w-3.5 text-brand" />
+                  Cabang & ATM
+                </span>
+                <h4 className="mt-1 font-display text-base font-semibold text-ink">{b.name}</h4>
+                <p className="mt-1 text-sm font-medium text-ink">{b.address}</p>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-muted">{b.note}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <a href={b.maps} target="_blank" rel="noopener noreferrer" className={storeBtn}>
+                    Buka di Google Maps
+                    <Icon name="arrow-up-right" className="h-3 w-3" />
+                  </a>
+                  <a href={`tel:${b.phone.replace(/[^+\d]/g, "")}`} className={storeBtn}>
+                    {b.phone}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
+            Jam buka cabang bisa berbeda di hari tertentu dan saat libur; cek di Google Maps atau situs Chase sebelum
+            datang. Untuk membuka rekening, buat janji temu lewat situs Chase supaya tidak menunggu lama.
+          </p>
         </section>
 
         {/* Perbandingan dengan Rupiah */}
@@ -815,6 +948,12 @@ export default function LpdpFundsPage() {
                 ditagih dalam Dollar, jadi ikut kena admin kurs.
               </li>
               <li>
+                Jalur &quot;tarik tunai lewat bank AS&quot; (aktif secara bawaan): sekali Transfer Valas Livin&apos; per
+                bulan (${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")}), biaya bulanan rekening bank AS sesuai isian, dan
+                tarik tunai di ATM bank itu gratis. Matikan pilihan itu untuk menghitung tarik tunai langsung pakai kartu
+                Mandiri.
+              </li>
+              <li>
                 Admin ATM AS ${US_ATM_FEE} memakai contoh ATM SchoolsFirst FCU. ATM lain bisa lebih mahal, dan beberapa
                 ATM membatasi jumlah sekali tarik.
               </li>
@@ -865,8 +1004,9 @@ export default function LpdpFundsPage() {
               <li>Bawa dokumen asli dan buat janji temu lewat situs bank; pembukaan tanpa SSN biasanya dilayani di cabang.</li>
               <li>Siapkan nomor HP AS lebih dulu (lihat bagian di bawah) untuk verifikasi dan aktivasi Zelle.</li>
               <li>
-                Isi rekening AS lewat Wise dari Rupiah, atau tarik tunai dari Multicurrency lalu setor tunai. Hindari transfer
-                SWIFT dari bank Indonesia karena kena potongan berlapis (penerima biasanya memotong sekitar $
+                Isi rekening AS dari Multicurrency lewat Transfer Valas Livin&apos; (sekitar $
+                {MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")}), atau lewat Wise kalau sumbernya Rupiah. Hindari transfer
+                SWIFT biasa dari bank Indonesia karena kena potongan berlapis (penerima bisa memotong sekitar $
                 {US_INCOMING_WIRE_FEE}).
               </li>
               <li>Tanyakan apakah rekening bisa tetap dibuka setelah pulang. Kalau tidak, kosongkan dan tutup sebelum berangkat.</li>
@@ -965,8 +1105,13 @@ export default function LpdpFundsPage() {
               <li>dan untuk Rupiah, kurs bank yang lebih jelek.</li>
             </ul>
             <p className="mt-2 text-sm leading-relaxed text-ink">
-              Selalu pakai aplikasi transfer di bawah ini. Dana LPDP sendiri sebaiknya langsung dicairkan ke Mandiri
-              Multicurrency, jadi tidak perlu dipindah lewat SWIFT.
+              Selalu pakai aplikasi transfer di bawah ini. Pengecualiannya: dari Mandiri Multicurrency ke rekening bank
+              AS milikmu sendiri, pakai fitur <strong>Transfer Valas</strong> di Livin&apos; (tujuan USD Amerika Serikat)
+              yang biayanya kecil, sekitar ${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")} per transfer. Lihat bagian{" "}
+              <a href="#tarik-tunai" className="font-semibold underline">
+                Tarik tunai
+              </a>
+              .
             </p>
           </div>
 
@@ -1058,6 +1203,7 @@ export default function LpdpFundsPage() {
               <li>Besaran living allowance, jadwal pencairan, dan jalur penyerahan data rekening untuk angkatanmu.</li>
               <li>Apakah pencairan dalam USD ke rekening valas bank Indonesia diterima untuk program yang kamu ikuti.</li>
               <li>Biaya bulanan, setoran awal, dan biaya tarik tunai luar negeri Mandiri Multicurrency di tabel biaya terbaru.</li>
+              <li>Biaya Transfer Valas Livin&apos; ke rekening bank AS (tampil di layar konfirmasi sebelum kirim).</li>
               <li>Batas tarik tunai harian kartu debit Mandiri di luar negeri.</li>
               <li>Promo, biaya bulanan, dan syarat pembukaan rekening di situs resmi Chase, Wells Fargo, dan Bank of America.</li>
             </ul>

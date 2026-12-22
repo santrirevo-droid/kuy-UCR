@@ -11,6 +11,7 @@ import {
   MANDIRI_IDR_ATM_FEE,
   MULTI_ATM_FEE,
   MULTI_MONTHLY_FEE,
+  MANDIRI_US_TRANSFER_FEE,
   US_ATM_FEE,
   cardRateOf,
   computeCosts,
@@ -115,10 +116,22 @@ export function FeeSummary() {
   const summary: { label: string; values: [string, string] }[] = [
     { label: "Saldo", values: ["Dollar (USD)", "Rupiah"] },
     { label: "Admin kurs", values: ["Gratis", `+${effective.markupPct.toLocaleString("id-ID")}%`] },
-    { label: "Biaya bulanan", values: [`$${MULTI_MONTHLY_FEE}`, "—"] },
+    {
+      label: "Biaya bulanan",
+      values: [
+        a.viaUsBank ? `$${MULTI_MONTHLY_FEE} + $${a.usBankMonthlyFee.toLocaleString("id-ID")} bank AS` : `$${MULTI_MONTHLY_FEE}`,
+        "—",
+      ],
+    },
+    ...(a.viaUsBank
+      ? [{ label: "Isi bank AS", values: [`$${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")} / bulan`, "—"] as [string, string] }]
+      : []),
     {
       label: "Per tarik tunai",
-      values: [`$${MULTI_ATM_FEE + US_ATM_FEE}`, idr(MANDIRI_IDR_ATM_FEE + US_ATM_FEE * cardRate)],
+      values: [
+        a.viaUsBank ? "Gratis di ATM bank AS" : `$${MULTI_ATM_FEE + US_ATM_FEE}`,
+        idr(MANDIRI_IDR_ATM_FEE + US_ATM_FEE * cardRate),
+      ],
     },
     {
       label: `Total ${MONTHS} bulan`,
@@ -323,6 +336,42 @@ export default function FeeCalculator() {
             ≈ {usd(MONTHLY_USD / Math.max(1, a.withdrawalsPerMonth))} sekali tarik
           </p>
         </div>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm text-ink">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-4 w-4 accent-[rgb(var(--c-brand))]"
+            checked={a.viaUsBank}
+            onChange={(e) => setA((p) => ({ ...p, viaUsBank: e.target.checked }))}
+          />
+          <span>
+            <span className="block font-semibold">Multicurrency: tarik tunai lewat bank AS (disarankan)</span>
+            <span className="block text-xs text-ink-muted">
+              Isi rekening Chase dkk. lewat Transfer Valas Livin&apos; sebulan sekali (${MANDIRI_US_TRANSFER_FEE.toLocaleString("id-ID")}), lalu
+              tarik tunai gratis di ATM bank itu.
+            </span>
+          </span>
+        </label>
+        {a.viaUsBank && (
+          <div className="shrink-0 sm:w-48">
+            <label htmlFor="usfee" className={label}>
+              Biaya bulanan bank AS ($)
+            </label>
+            <input
+              id="usfee"
+              inputMode="decimal"
+              className={`${input} tnum mt-1.5`}
+              defaultValue={a.usBankMonthlyFee.toLocaleString("id-ID")}
+              onChange={(e) => {
+                const v = Number(e.target.value.replace(",", ".").replace(/[^\d.]/g, ""));
+                if (Number.isFinite(v)) setA((p) => ({ ...p, usBankMonthlyFee: Math.min(Math.max(v, 0), 50) }));
+              }}
+            />
+            <p className="mt-1 text-xs text-ink-subtle">Isi 0 bila dibebaskan</p>
+          </div>
+        )}
       </div>
 
       <p className="mb-3 mt-8 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">
