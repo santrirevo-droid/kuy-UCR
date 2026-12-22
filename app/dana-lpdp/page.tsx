@@ -989,6 +989,25 @@ export default function LpdpFundsPage() {
             </p>
           </div>
 
+          <Link
+            href="/dana-lpdp/bonus-bank"
+            className="group mt-4 flex items-center justify-between gap-4 rounded-lg border border-gold/50 bg-gold-soft px-4 py-4 transition hover:border-gold sm:px-5"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-gold/40 bg-surface text-gold">
+                <Icon name="sparkles" className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink sm:text-base">Detail promo bonus bank AS</span>
+                <span className="block text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  Chase, Wells Fargo, Citi, U.S. Bank, Bank of America, dan OnePay: syarat, urutan kerja, cara memutar
+                  dana, dan W-8BEN. Untuk yang sudah punya SSN.
+                </span>
+              </span>
+            </span>
+            <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" />
+          </Link>
+
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
             {usBanks.map((b) => (
               <UsBankCard key={b.id} bank={b} />

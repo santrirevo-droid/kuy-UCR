@@ -17,6 +17,11 @@ export async function getStageMarkdown(slug: string): Promise<string> {
   return loadMarkdown(`${slug}.md`);
 }
 
+/** Halaman konten lepas di content/halaman/, mis. "bonus-bank". */
+export async function getPageMarkdown(name: string): Promise<string> {
+  return loadMarkdown(`halaman/${name}.md`);
+}
+
 /** Catatan arsip satu angkatan, mis. folder "angkatan-2026". */
 export async function getArchiveMarkdown(archiveId: string, slug: string): Promise<string> {
   return loadMarkdown(`${archiveId}/${slug}.md`);

@@ -1,6 +1,6 @@
 import { stages } from "@/lib/stages";
 import { archiveStages, archivePages, ARCHIVE_BASE, ARCHIVE_ID } from "@/lib/archive";
-import { getStageMarkdown, getArchiveMarkdown } from "@/lib/content";
+import { getStageMarkdown, getArchiveMarkdown, getPageMarkdown } from "@/lib/content";
 import { getWarlokGuide, warlokGuides, sectionAnchor } from "@/lib/warlok";
 import { headingSlug } from "@/lib/slug";
 
@@ -195,7 +195,18 @@ async function buildIndex(): Promise<SearchDoc[]> {
       }),
     ),
   ]);
-  return [...guide.flat(), ...staticPages(), ...warlokDocs(), ...archive.flat()];
+  const bonusMd = await getPageMarkdown("bonus-bank").catch(() => "");
+  const bonus: SearchDoc[] = [
+    {
+      kind: "halaman",
+      title: "Bonus Bank AS",
+      context: "Halaman",
+      href: "/dana-lpdp/bonus-bank",
+      text: "Bonus bank AS promo buka rekening Chase Wells Fargo Citi U.S. Bank Bank of America OnePay KashKick direct deposit memutar dana W-8BEN pajak SSN",
+    },
+    ...chunkMarkdown(bonusMd, { kind: "halaman", context: "Bonus Bank AS", href: "/dana-lpdp/bonus-bank", pageTitle: "Bonus Bank AS" }),
+  ];
+  return [...guide.flat(), ...staticPages(), ...bonus, ...warlokDocs(), ...archive.flat()];
 }
 
 async function getIndex(): Promise<SearchDoc[]> {
