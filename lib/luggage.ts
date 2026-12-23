@@ -22,6 +22,8 @@ export type LuggageItem = {
   place: LuggagePlace;
   /** Perkiraan berat total item ini (kg), opsional. */
   weightKg?: number;
+  /** Akan didaftarkan IMEI-nya (ponsel/tablet dari luar negeri). */
+  imei?: boolean;
 };
 
 export type LuggageEntry = {
@@ -84,6 +86,7 @@ export function sanitizeEntry(raw: unknown): Omit<LuggageEntry, "updatedAt"> | n
       name,
       qty: Number.isFinite(qty) ? Math.min(Math.max(qty, 1), 999) : 1,
       place,
+      ...(x.imei === true ? { imei: true } : {}),
       ...(w !== undefined && Number.isFinite(w) && w > 0 ? { weightKg: Math.min(Math.round(w * 10) / 10, 200) } : {}),
     });
   }

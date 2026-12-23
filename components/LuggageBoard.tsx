@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 import type { LuggageEntry, LuggageItem, LuggagePlace, Person } from "@/lib/luggage";
 
@@ -11,12 +11,12 @@ const PLACES: { id: LuggagePlace; label: string; short: string }[] = [
 ];
 const placeShort = (p: LuggagePlace) => PLACES.find((x) => x.id === p)?.short ?? p;
 
-type Row = { name: string; qty: string; place: LuggagePlace; weightKg: string };
-const emptyRow = (): Row => ({ name: "", qty: "1", place: "bagasi", weightKg: "" });
+type Row = { name: string; qty: string; place: LuggagePlace; weightKg: string; imei: boolean };
+const emptyRow = (): Row => ({ name: "", qty: "1", place: "bagasi", weightKg: "", imei: false });
 
 const toRows = (items: LuggageItem[] | undefined): Row[] =>
   items && items.length
-    ? items.map((i) => ({ name: i.name, qty: String(i.qty), place: i.place, weightKg: i.weightKg ? String(i.weightKg) : "" }))
+    ? items.map((i) => ({ name: i.name, qty: String(i.qty), place: i.place, weightKg: i.weightKg ? String(i.weightKg) : "", imei: !!i.imei }))
     : [emptyRow(), emptyRow(), emptyRow()];
 
 const totalWeight = (e?: LuggageEntry) => (e?.items ?? []).reduce((a, i) => a + (i.weightKg ?? 0), 0);
@@ -29,6 +29,10 @@ const when = (iso?: string) =>
 
 const input =
   "h-10 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none transition placeholder:text-ink-subtle focus:border-brand focus:ring-2 focus:ring-brand/15";
+
+function MobileLabel({ children }: { children: ReactNode }) {
+  return <span className="mb-1 block text-[0.6rem] font-semibold uppercase tracking-eyebrow text-ink-subtle sm:hidden">{children}</span>;
+}
 
 export default function LuggageBoard({
   people,
@@ -51,6 +55,7 @@ export default function LuggageBoard({
   const houses = useMemo(() => Array.from(new Set(people.map((p) => p.house))).sort(), [people]);
   const filled = people.filter((p) => (entries[p.id]?.items.length ?? 0) > 0);
   const allItems = Object.values(entries).reduce((a, e) => a + totalQty(e), 0);
+  const allImei = Object.values(entries).reduce((a, e) => a + e.items.filter((i) => i.imei).reduce((b, i) => b + i.qty, 0), 0);
   const allWeight = Object.values(entries).reduce((a, e) => a + totalWeight(e), 0);
 
   function pick(id: string) {
@@ -80,7 +85,7 @@ export default function LuggageBoard({
         body: JSON.stringify({
           person,
           note,
-          items: rows.map((r) => ({ name: r.name, qty: Number(r.qty) || 1, place: r.place, weightKg: r.weightKg.replace(",", ".") })),
+          items: rows.map((r) => ({ name: r.name, qty: Number(r.qty) || 1, place: r.place, weightKg: r.weightKg.replace(",", "."), imei: r.imei })),
         }),
       });
       const data = await res.json();
@@ -95,16 +100,16 @@ export default function LuggageBoard({
 
   function exportCsv() {
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    const lines = ["Nama,Panggilan,Rumah,Barang,Jumlah,Tempat,Berat (kg),Catatan"];
+    const lines = ["Nama,Panggilan,Rumah,Barang,Jumlah,Tempat,Berat (kg),Daftar IMEI,Catatan"];
     for (const p of people) {
       const e = entries[p.id];
       if (!e || e.items.length === 0) {
-        lines.push([q(p.name), q(p.nickname), q(p.house), "", "", "", "", ""].join(","));
+        lines.push([q(p.name), q(p.nickname), q(p.house), "", "", "", "", "", ""].join(","));
         continue;
       }
       e.items.forEach((i, idx) =>
         lines.push(
-          [q(p.name), q(p.nickname), q(p.house), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", idx === 0 ? q(e.note) : ""].join(","),
+          [q(p.name), q(p.nickname), q(p.house), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", i.imei ? "Iya" : "Tidak", idx === 0 ? q(e.note) : ""].join(","),
         ),
       );
     }
@@ -140,11 +145,12 @@ export default function LuggageBoard({
       )}
 
       {/* Ringkasan */}
-      <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-line bg-line">
+      <dl className="grid grid-cols-2 gap-px sm:grid-cols-4 overflow-hidden rounded-lg border border-line bg-line">
         {[
           { label: "Sudah mengisi", value: `${filled.length}/${people.length}` },
           { label: "Total barang", value: allItems.toLocaleString("id-ID") },
           { label: "Total berat", value: kg(allWeight) },
+          { label: "Daftar IMEI", value: `${allImei} barang` },
         ].map((f) => (
           <div key={f.label} className="bg-surface px-4 py-3.5">
             <dt className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">{f.label}</dt>
@@ -186,18 +192,19 @@ export default function LuggageBoard({
         {person && (
           <>
             <div className="border-t border-line px-4 py-4 sm:px-5">
-              <div className="hidden grid-cols-[1fr_4.5rem_9rem_5.5rem_2rem] gap-2 pb-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle sm:grid">
+              <div className="hidden grid-cols-[1fr_4rem_7.5rem_5rem_5.5rem_2rem] gap-2 pb-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle sm:grid">
                 <span>Barang</span>
                 <span>Jumlah</span>
                 <span>Tempat</span>
                 <span>Berat (kg)</span>
+                <span>Daftar IMEI</span>
                 <span />
               </div>
               <ul className="space-y-3 sm:space-y-2">
                 {rows.map((r, i) => (
                   <li
                     key={i}
-                    className="grid grid-cols-[1fr_2rem] gap-2 rounded-lg border border-line p-2.5 sm:grid-cols-[1fr_4.5rem_9rem_5.5rem_2rem] sm:border-0 sm:p-0"
+                    className="grid grid-cols-[1fr_2rem] gap-2 rounded-lg border border-line p-2.5 sm:grid-cols-[1fr_4rem_7.5rem_5rem_5.5rem_2rem] sm:border-0 sm:p-0"
                   >
                     <input
                       value={r.name}
@@ -215,7 +222,9 @@ export default function LuggageBoard({
                     >
                       <Icon name="x" className="h-4 w-4" />
                     </button>
-                    <div className="col-span-2 grid grid-cols-[4.5rem_1fr_5.5rem] gap-2 sm:col-span-3 sm:col-start-2 sm:row-start-1 sm:grid-cols-[4.5rem_9rem_5.5rem]">
+                    <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-4 sm:col-start-2 sm:row-start-1 sm:grid-cols-[4rem_7.5rem_5rem_5.5rem]">
+                      <label className="block">
+                      <MobileLabel>Jumlah</MobileLabel>
                       <input
                         value={r.qty}
                         onChange={(e) => setRow(i, { qty: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })}
@@ -223,6 +232,9 @@ export default function LuggageBoard({
                         className={`${input} tnum`}
                         aria-label="Jumlah"
                       />
+                      </label>
+                      <label className="block">
+                      <MobileLabel>Tempat</MobileLabel>
                       <select value={r.place} onChange={(e) => setRow(i, { place: e.target.value as LuggagePlace })} className={input} aria-label="Tempat">
                         {PLACES.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -230,6 +242,9 @@ export default function LuggageBoard({
                           </option>
                         ))}
                       </select>
+                      </label>
+                      <label className="block">
+                      <MobileLabel>Berat (kg)</MobileLabel>
                       <input
                         value={r.weightKg}
                         onChange={(e) => setRow(i, { weightKg: e.target.value.replace(/[^\d.,]/g, "").slice(0, 5) })}
@@ -238,6 +253,19 @@ export default function LuggageBoard({
                         className={`${input} tnum`}
                         aria-label="Berat (kg)"
                       />
+                      </label>
+                      <label className="block">
+                      <MobileLabel>Daftar IMEI</MobileLabel>
+                      <select
+                        value={r.imei ? "iya" : "tidak"}
+                        onChange={(e) => setRow(i, { imei: e.target.value === "iya" })}
+                        className={`${input} ${r.imei ? "border-gold/60 font-semibold" : ""}`}
+                        aria-label="Daftar IMEI"
+                      >
+                        <option value="tidak">Tidak</option>
+                        <option value="iya">Iya</option>
+                      </select>
+                      </label>
                     </div>
                   </li>
                 ))}
@@ -363,6 +391,7 @@ export default function LuggageBoard({
                             <span className="tnum shrink-0 text-xs text-ink-muted">
                               {placeShort(i.place)}
                               {i.weightKg ? ` · ${kg(i.weightKg)}` : ""}
+                              {i.imei && <span className="ml-1.5 rounded bg-gold/15 px-1.5 py-0.5 font-semibold text-ink">IMEI</span>}
                             </span>
                           </li>
                         ))}
