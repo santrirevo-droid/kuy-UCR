@@ -11,8 +11,8 @@ import { getRedis } from "@/lib/kv";
 export type LuggagePlace = "bagasi" | "kabin" | "titip";
 
 export const PLACES: { id: LuggagePlace; label: string }[] = [
-  { id: "bagasi", label: "Koper bagasi" },
   { id: "kabin", label: "Kabin" },
+  { id: "bagasi", label: "Koper bagasi" },
   { id: "titip", label: "Dititipkan / dikirim" },
 ];
 

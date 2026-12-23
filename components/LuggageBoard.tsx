@@ -5,14 +5,14 @@ import Icon from "@/components/Icon";
 import type { LuggageEntry, LuggageItem, LuggagePlace, Origin, Person } from "@/lib/luggage";
 
 const PLACES: { id: LuggagePlace; label: string; short: string }[] = [
-  { id: "bagasi", label: "Koper bagasi", short: "Bagasi" },
   { id: "kabin", label: "Kabin", short: "Kabin" },
+  { id: "bagasi", label: "Koper bagasi", short: "Bagasi" },
   { id: "titip", label: "Dititipkan / dikirim", short: "Titip/kirim" },
 ];
 const placeShort = (p: LuggagePlace) => PLACES.find((x) => x.id === p)?.short ?? p;
 
 type Row = { name: string; qty: string; place: LuggagePlace; weightKg: string; imei: boolean; origin: Origin | "" };
-const emptyRow = (): Row => ({ name: "", qty: "1", place: "bagasi", weightKg: "", imei: false, origin: "" });
+const emptyRow = (): Row => ({ name: "", qty: "1", place: "kabin", weightKg: "", imei: false, origin: "" });
 
 const toRows = (items: LuggageItem[] | undefined): Row[] =>
   items && items.length
