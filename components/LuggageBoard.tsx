@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
 import type { LuggageEntry, LuggageItem, LuggagePlace, Person } from "@/lib/luggage";
 
@@ -27,6 +27,10 @@ const when = (iso?: string) =>
     ? new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "America/Los_Angeles" })
     : "";
 
+type ImeiFilter = "semua" | "iya" | "tidak";
+const hasImei = (e?: LuggageEntry) => (e?.items ?? []).some((i) => i.imei);
+const imeiQty = (e?: LuggageEntry) => (e?.items ?? []).filter((i) => i.imei).reduce((a, i) => a + i.qty, 0);
+
 const input =
   "h-10 w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink outline-none transition placeholder:text-ink-subtle focus:border-brand focus:ring-2 focus:ring-brand/15";
 
@@ -49,10 +53,10 @@ export default function LuggageBoard({
   const [note, setNote] = useState("");
   const [status, setStatus] = useState<{ kind: "idle" | "saving" | "ok" | "err"; msg?: string }>({ kind: "idle" });
   const [filter, setFilter] = useState("");
+  const [imeiFilter, setImeiFilter] = useState<ImeiFilter>("semua");
   const [open, setOpen] = useState<string | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
-  const houses = useMemo(() => Array.from(new Set(people.map((p) => p.house))).sort(), [people]);
   const filled = people.filter((p) => (entries[p.id]?.items.length ?? 0) > 0);
   const allItems = Object.values(entries).reduce((a, e) => a + totalQty(e), 0);
   const allImei = Object.values(entries).reduce((a, e) => a + e.items.filter((i) => i.imei).reduce((b, i) => b + i.qty, 0), 0);
@@ -100,16 +104,16 @@ export default function LuggageBoard({
 
   function exportCsv() {
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    const lines = ["Nama,Panggilan,Rumah,Barang,Jumlah,Tempat,Berat (kg),Daftar IMEI,Catatan"];
+    const lines = ["Nama,Barang,Jumlah,Tempat,Berat (kg),Daftar IMEI,Catatan"];
     for (const p of people) {
       const e = entries[p.id];
       if (!e || e.items.length === 0) {
-        lines.push([q(p.name), q(p.nickname), q(p.house), "", "", "", "", "", ""].join(","));
+        lines.push([q(p.name), "", "", "", "", "", ""].join(","));
         continue;
       }
       e.items.forEach((i, idx) =>
         lines.push(
-          [q(p.name), q(p.nickname), q(p.house), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", i.imei ? "Iya" : "Tidak", idx === 0 ? q(e.note) : ""].join(","),
+          [q(p.name), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", i.imei ? "Iya" : "Tidak", idx === 0 ? q(e.note) : ""].join(","),
         ),
       );
     }
@@ -121,16 +125,16 @@ export default function LuggageBoard({
     URL.revokeObjectURL(a.href);
   }
 
+  const imeiYes = people.filter((p) => hasImei(entries[p.id]));
+  const imeiNo = people.filter((p) => (entries[p.id]?.items.length ?? 0) > 0 && !hasImei(entries[p.id]));
+
   const shown = people.filter((p) => {
+    const e = entries[p.id];
+    if (imeiFilter === "iya" && !hasImei(e)) return false;
+    if (imeiFilter === "tidak" && !((e?.items.length ?? 0) > 0 && !hasImei(e))) return false;
     const f = filter.trim().toLowerCase();
     if (!f) return true;
-    const e = entries[p.id];
-    return (
-      p.name.toLowerCase().includes(f) ||
-      p.nickname.toLowerCase().includes(f) ||
-      p.house.toLowerCase().includes(f) ||
-      (e?.items ?? []).some((i) => i.name.toLowerCase().includes(f))
-    );
+    return p.name.toLowerCase().includes(f) || (e?.items ?? []).some((i) => i.name.toLowerCase().includes(f));
   });
 
   const selected = people.find((p) => p.id === person);
@@ -172,16 +176,11 @@ export default function LuggageBoard({
           </label>
           <select id="nama" value={person} onChange={(e) => pick(e.target.value)} className={`${input} mt-1.5`}>
             <option value="">Pilih nama…</option>
-            {houses.map((h) => (
-              <optgroup key={h} label={h}>
-                {people
-                  .filter((p) => p.house === h)
-                  .map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} ({p.nickname}){(entries[p.id]?.items.length ?? 0) > 0 ? " ✓" : ""}
-                    </option>
-                  ))}
-              </optgroup>
+            {people.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+                {(entries[p.id]?.items.length ?? 0) > 0 ? " ✓" : ""}
+              </option>
             ))}
           </select>
           {selected && entries[selected.id] && (
@@ -333,7 +332,7 @@ export default function LuggageBoard({
             <input
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              placeholder="Cari nama, rumah, atau barang"
+              placeholder="Cari nama atau barang"
               className={`${input} sm:w-64`}
               type="search"
             />
@@ -347,7 +346,35 @@ export default function LuggageBoard({
           </div>
         </div>
 
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter daftar IMEI">
+          {(
+            [
+              { id: "semua", label: "Semua", n: people.length },
+              { id: "iya", label: "Daftar IMEI", n: imeiYes.length },
+              { id: "tidak", label: "Tidak daftar IMEI", n: imeiNo.length },
+            ] as { id: ImeiFilter; label: string; n: number }[]
+          ).map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => setImeiFilter(o.id)}
+              aria-pressed={imeiFilter === o.id}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                imeiFilter === o.id
+                  ? "border-brand bg-brand text-brand-on"
+                  : "border-line bg-surface text-ink-muted hover:border-brand hover:text-brand"
+              }`}
+            >
+              {o.label}
+              <span className={`tnum rounded-full px-1.5 text-xs ${imeiFilter === o.id ? "bg-white/20" : "bg-surface-2"}`}>{o.n}</span>
+            </button>
+          ))}
+        </div>
+        {imeiFilter === "tidak" && (
+          <p className="mt-2 text-xs text-ink-subtle">Hanya yang sudah mengisi dan tidak menandai barang apa pun untuk didaftarkan IMEI-nya.</p>
+        )}
+
+        <ul className="mt-3 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
           {shown.map((p) => {
             const e = entries[p.id];
             const done = (e?.items.length ?? 0) > 0;
@@ -362,10 +389,12 @@ export default function LuggageBoard({
                 >
                   <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${done ? "bg-success" : "bg-line-strong"}`} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">
-                      {p.name} <span className="font-normal text-ink-subtle">· {p.nickname}</span>
-                    </span>
-                    <span className="block text-xs text-ink-subtle">{p.house}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">{p.name}</span>
+                    {hasImei(e) && (
+                      <span className="mt-0.5 inline-block rounded bg-gold/15 px-1.5 py-0.5 text-[0.68rem] font-semibold text-ink">
+                        Daftar IMEI · {imeiQty(e)}
+                      </span>
+                    )}
                   </span>
                   <span className="tnum shrink-0 text-right text-xs text-ink-muted">
                     {done ? (
