@@ -16,6 +16,9 @@ export const PLACES: { id: LuggagePlace; label: string }[] = [
   { id: "titip", label: "Dititipkan / dikirim" },
 ];
 
+/** Asal barang: dibawa dari Indonesia atau dibeli di AS. */
+export type Origin = "id" | "us";
+
 export type LuggageItem = {
   name: string;
   qty: number;
@@ -24,6 +27,7 @@ export type LuggageItem = {
   weightKg?: number;
   /** Akan didaftarkan IMEI-nya (ponsel/tablet dari luar negeri). */
   imei?: boolean;
+  origin?: Origin;
 };
 
 export type LuggageEntry = {
@@ -86,6 +90,7 @@ export function sanitizeEntry(raw: unknown): Omit<LuggageEntry, "updatedAt"> | n
       name,
       qty: Number.isFinite(qty) ? Math.min(Math.max(qty, 1), 999) : 1,
       place,
+      ...(x.origin === "id" || x.origin === "us" ? { origin: x.origin as Origin } : {}),
       ...(x.imei === true ? { imei: true } : {}),
       ...(w !== undefined && Number.isFinite(w) && w > 0 ? { weightKg: Math.min(Math.round(w * 10) / 10, 200) } : {}),
     });

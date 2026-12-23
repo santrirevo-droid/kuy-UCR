@@ -25,7 +25,7 @@ export default async function LuggagePage() {
   return (
     <div className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
           <Link href="/angkatan-2026" className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-muted transition hover:text-ink">
             <Icon name="arrow-left" className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
             <Logo size={28} />
@@ -38,7 +38,7 @@ export default async function LuggagePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-14">
         <header className="animate-rise pb-7">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface text-brand">

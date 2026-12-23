@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/Icon";
-import type { LuggageEntry, LuggageItem, LuggagePlace, Person } from "@/lib/luggage";
+import type { LuggageEntry, LuggageItem, LuggagePlace, Origin, Person } from "@/lib/luggage";
 
 const PLACES: { id: LuggagePlace; label: string; short: string }[] = [
   { id: "bagasi", label: "Koper bagasi", short: "Bagasi" },
@@ -11,12 +11,12 @@ const PLACES: { id: LuggagePlace; label: string; short: string }[] = [
 ];
 const placeShort = (p: LuggagePlace) => PLACES.find((x) => x.id === p)?.short ?? p;
 
-type Row = { name: string; qty: string; place: LuggagePlace; weightKg: string; imei: boolean };
-const emptyRow = (): Row => ({ name: "", qty: "1", place: "bagasi", weightKg: "", imei: false });
+type Row = { name: string; qty: string; place: LuggagePlace; weightKg: string; imei: boolean; origin: Origin | "" };
+const emptyRow = (): Row => ({ name: "", qty: "1", place: "bagasi", weightKg: "", imei: false, origin: "" });
 
 const toRows = (items: LuggageItem[] | undefined): Row[] =>
   items && items.length
-    ? items.map((i) => ({ name: i.name, qty: String(i.qty), place: i.place, weightKg: i.weightKg ? String(i.weightKg) : "", imei: !!i.imei }))
+    ? items.map((i) => ({ name: i.name, qty: String(i.qty), place: i.place, weightKg: i.weightKg ? String(i.weightKg) : "", imei: !!i.imei, origin: i.origin ?? "" }))
     : [emptyRow(), emptyRow(), emptyRow()];
 
 const totalWeight = (e?: LuggageEntry) => (e?.items ?? []).reduce((a, i) => a + (i.weightKg ?? 0), 0);
@@ -26,6 +26,8 @@ const when = (iso?: string) =>
   iso
     ? new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "America/Los_Angeles" })
     : "";
+
+const originLabel = (o: Origin) => (o === "id" ? "Indonesia" : "US");
 
 type ImeiFilter = "semua" | "iya" | "tidak";
 const hasImei = (e?: LuggageEntry) => (e?.items ?? []).some((i) => i.imei);
@@ -89,7 +91,7 @@ export default function LuggageBoard({
         body: JSON.stringify({
           person,
           note,
-          items: rows.map((r) => ({ name: r.name, qty: Number(r.qty) || 1, place: r.place, weightKg: r.weightKg.replace(",", "."), imei: r.imei })),
+          items: rows.map((r) => ({ name: r.name, qty: Number(r.qty) || 1, place: r.place, weightKg: r.weightKg.replace(",", "."), imei: r.imei, origin: r.origin })),
         }),
       });
       const data = await res.json();
@@ -104,16 +106,16 @@ export default function LuggageBoard({
 
   function exportCsv() {
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    const lines = ["Nama,Barang,Jumlah,Tempat,Berat (kg),Daftar IMEI,Catatan"];
+    const lines = ["Nama,Barang,Jumlah,Tempat,Berat (kg),Asal,Daftar IMEI,Catatan"];
     for (const p of people) {
       const e = entries[p.id];
       if (!e || e.items.length === 0) {
-        lines.push([q(p.name), "", "", "", "", "", ""].join(","));
+        lines.push([q(p.name), "", "", "", "", "", "", ""].join(","));
         continue;
       }
       e.items.forEach((i, idx) =>
         lines.push(
-          [q(p.name), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", i.imei ? "Iya" : "Tidak", idx === 0 ? q(e.note) : ""].join(","),
+          [q(p.name), q(i.name), i.qty, q(placeShort(i.place)), i.weightKg ?? "", i.origin ? originLabel(i.origin) : "", i.imei ? "Iya" : "Tidak", idx === 0 ? q(e.note) : ""].join(","),
         ),
       );
     }
@@ -191,9 +193,10 @@ export default function LuggageBoard({
         {person && (
           <>
             <div className="border-t border-line px-4 py-4 sm:px-5">
-              <div className="hidden grid-cols-[1fr_4rem_7.5rem_5rem_5.5rem_2rem] gap-2 pb-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle sm:grid">
+              <div className="hidden grid-cols-[1fr_4rem_7rem_7.5rem_5rem_5.5rem_2rem] gap-2 pb-2 text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle sm:grid">
                 <span>Barang</span>
                 <span>Jumlah</span>
+                <span>Asal</span>
                 <span>Tempat</span>
                 <span>Berat (kg)</span>
                 <span>Daftar IMEI</span>
@@ -203,7 +206,7 @@ export default function LuggageBoard({
                 {rows.map((r, i) => (
                   <li
                     key={i}
-                    className="grid grid-cols-[1fr_2rem] gap-2 rounded-lg border border-line p-2.5 sm:grid-cols-[1fr_4rem_7.5rem_5rem_5.5rem_2rem] sm:border-0 sm:p-0"
+                    className="grid grid-cols-[1fr_2rem] gap-2 rounded-lg border border-line p-2.5 sm:grid-cols-[1fr_4rem_7rem_7.5rem_5rem_5.5rem_2rem] sm:border-0 sm:p-0"
                   >
                     <input
                       value={r.name}
@@ -221,7 +224,7 @@ export default function LuggageBoard({
                     >
                       <Icon name="x" className="h-4 w-4" />
                     </button>
-                    <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-4 sm:col-start-2 sm:row-start-1 sm:grid-cols-[4rem_7.5rem_5rem_5.5rem]">
+                    <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-5 sm:col-start-2 sm:row-start-1 sm:grid-cols-[4rem_7rem_7.5rem_5rem_5.5rem]">
                       <label className="block">
                       <MobileLabel>Jumlah</MobileLabel>
                       <input
@@ -231,6 +234,19 @@ export default function LuggageBoard({
                         className={`${input} tnum`}
                         aria-label="Jumlah"
                       />
+                      </label>
+                      <label className="block">
+                      <MobileLabel>Asal</MobileLabel>
+                      <select
+                        value={r.origin}
+                        onChange={(e) => setRow(i, { origin: e.target.value as Origin | "" })}
+                        className={`${input} ${r.origin ? "" : "text-ink-subtle"}`}
+                        aria-label="Asal barang"
+                      >
+                        <option value="">Pilih…</option>
+                        <option value="id">Indonesia</option>
+                        <option value="us">US</option>
+                      </select>
                       </label>
                       <label className="block">
                       <MobileLabel>Tempat</MobileLabel>
@@ -420,6 +436,7 @@ export default function LuggageBoard({
                             <span className="tnum shrink-0 text-xs text-ink-muted">
                               {placeShort(i.place)}
                               {i.weightKg ? ` · ${kg(i.weightKg)}` : ""}
+                              {i.origin ? ` · dari ${originLabel(i.origin)}` : ""}
                               {i.imei && <span className="ml-1.5 rounded bg-gold/15 px-1.5 py-0.5 font-semibold text-ink">IMEI</span>}
                             </span>
                           </li>
