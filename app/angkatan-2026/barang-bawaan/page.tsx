@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Barang Bawaan Pulang · Arsip 2026",
-  description: "Form daftar barang bawaan pulang rombongan angkatan 2026: tiap peserta mengisi barang yang dibawa.",
+  description: "Form daftar barang bawaan pulang peserta S2 angkatan 2026: tiap peserta mengisi barang yang dibawa.",
 };
 
 export default async function LuggagePage() {
@@ -45,13 +45,13 @@ export default async function LuggagePage() {
               <Icon name="suitcase" className="h-5 w-5" />
             </span>
             <span className="flex flex-col">
-              <span className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">Angkatan 2026 · Kepulangan</span>
+              <span className="text-[0.62rem] font-semibold uppercase tracking-eyebrow text-ink-subtle">Angkatan 2026 · Kepulangan S2</span>
               <span className="mt-0.5 text-sm font-medium text-gold">Diisi masing-masing peserta</span>
             </span>
           </div>
           <h1 className="mt-4 font-display text-display-xs font-semibold text-ink sm:mt-6 sm:text-display-md">Barang Bawaan Pulang</h1>
           <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-ink-muted sm:text-lg">
-            Daftar barang yang dibawa tiap peserta saat pulang ke Indonesia, supaya koordinasi bagasi, titipan, dan
+            Daftar barang yang dibawa tiap peserta S2 (11 orang) saat pulang ke Indonesia, supaya koordinasi bagasi, titipan, dan
             kelebihan berat lebih mudah. Siapa pun bisa mengisi atau membantu mengisikan untuk nama di daftar.
           </p>
         </header>

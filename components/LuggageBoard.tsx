@@ -298,7 +298,7 @@ export default function LuggageBoard({
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl font-semibold text-ink">Rekap rombongan</h2>
+            <h2 className="font-display text-xl font-semibold text-ink">Rekap peserta S2</h2>
             <p className="mt-1 text-sm text-ink-muted">Klik nama untuk melihat barangnya.</p>
           </div>
           <div className="flex w-full items-center gap-2 sm:w-auto">

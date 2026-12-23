@@ -131,7 +131,7 @@ export const archivePages: { href: string; title: string; subtitle: string; icon
   {
     href: `${ARCHIVE_BASE}/barang-bawaan`,
     title: "Barang Bawaan Pulang",
-    subtitle: "Form daftar barang yang dibawa tiap peserta saat pulang",
+    subtitle: "Form daftar barang bawaan pulang peserta S2",
     icon: "suitcase",
   },
   {

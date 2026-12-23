@@ -39,8 +39,24 @@ function slug(s: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Peserta S2 (11 orang), sesuai folder proposal tesis S2 di Google Drive panitia. */
+const S2_NAMES = new Set([
+  "Ahmad Sayyid Al Adam",
+  "Al Fahrizal",
+  "Azhar Ahmad Falahan",
+  "Dannu Akbar",
+  "Moh. Fadllurrahman",
+  "Muhammad Syamsur Rijal",
+  "Saepul",
+  "Umiatu Rohmah",
+  "Zaeni Anwar",
+  "Ibnatul Mardiah",
+  "Putri Salsabila Azkya",
+]);
+
 export const people: Person[] = houses
   .flatMap((h) => h.residents.map((r) => ({ id: slug(r.name), name: r.name, nickname: r.nickname, house: h.name })))
+  .filter((p) => S2_NAMES.has(p.name))
   .sort((a, b) => a.name.localeCompare(b.name, "id"));
 
 export function isValidPerson(id: string) {
