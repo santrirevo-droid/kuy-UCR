@@ -129,6 +129,12 @@ export const archivePages: { href: string; title: string; subtitle: string; icon
     icon: "wallet",
   },
   {
+    href: `${ARCHIVE_BASE}/barang-bawaan`,
+    title: "Barang Bawaan Pulang",
+    subtitle: "Form daftar barang yang dibawa tiap peserta saat pulang",
+    icon: "suitcase",
+  },
+  {
     href: `${ARCHIVE_BASE}/album`,
     title: "Album Kegiatan",
     subtitle: "Foto & video kegiatan rombongan, urut kronologis",
