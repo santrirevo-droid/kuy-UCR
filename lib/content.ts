@@ -22,6 +22,17 @@ export async function getPageMarkdown(name: string): Promise<string> {
   return loadMarkdown(`halaman/${name}.md`);
 }
 
+/** Daftar link video per langkah (content/halaman/langkah-awal-video.json). */
+export async function getStepVideos(): Promise<Record<string, string>> {
+  try {
+    const raw = await loadMarkdown("halaman/langkah-awal-video.json");
+    const data = JSON.parse(raw) as Record<string, unknown>;
+    return Object.fromEntries(Object.entries(data).filter(([, v]) => typeof v === "string")) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
 /** Catatan arsip satu angkatan, mis. folder "angkatan-2026". */
 export async function getArchiveMarkdown(archiveId: string, slug: string): Promise<string> {
   return loadMarkdown(`${archiveId}/${slug}.md`);

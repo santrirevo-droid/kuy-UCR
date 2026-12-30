@@ -204,6 +204,13 @@ async function buildIndex(): Promise<SearchDoc[]> {
       href: "/dana-lpdp/bonus-bank",
       text: "Bonus bank AS promo buka rekening Chase Wells Fargo Citi U.S. Bank Bank of America OnePay KashKick direct deposit memutar dana W-8BEN pajak SSN",
     },
+    {
+      kind: "halaman",
+      title: "Langkah Pertama Keuangan di AS",
+      context: "Halaman",
+      href: "/dana-lpdp/langkah-awal",
+      text: "Langkah pertama baru tiba nomor HP Amerika Tello referral eSIM buka rekening Chase Wells Fargo Bank of America BofA video panduan",
+    },
     ...chunkMarkdown(bonusMd, { kind: "halaman", context: "Bonus Bank AS", href: "/dana-lpdp/bonus-bank", pageTitle: "Bonus Bank AS" }),
   ];
   return [...guide.flat(), ...staticPages(), ...bonus, ...warlokDocs(), ...archive.flat()];

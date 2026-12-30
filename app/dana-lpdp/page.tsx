@@ -693,6 +693,24 @@ export default function LpdpFundsPage() {
               </div>
             ))}
           </dl>
+
+          <Link
+            href="/dana-lpdp/langkah-awal"
+            className="group mt-5 flex items-center justify-between gap-4 rounded-lg border border-brand/40 bg-brand-soft px-4 py-4 transition hover:border-brand sm:px-5"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-brand/30 bg-surface text-brand">
+                <Icon name="flag" className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-ink sm:text-base">Baru tiba? Mulai dari sini</span>
+                <span className="block text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  Langkah pertama dengan video: nomor HP Amerika (Tello), lalu Chase, Wells Fargo, dan Bank of America.
+                </span>
+              </span>
+            </span>
+            <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </header>
 
         {/* Rekomendasi */}
